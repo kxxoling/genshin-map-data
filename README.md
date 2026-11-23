@@ -41,3 +41,8 @@ Data comes from the public anonymous endpoints used by act.mihoyo.com's
 interactive map. Genshin Impact and all related assets are copyrighted by
 miHoYo / HoYoverse; this repo collects only factual data (coordinates, names)
 for open-source community tools and is not affiliated with miHoYo.
+
+## License
+
+The scripts and this README are MIT-licensed (see `LICENSE`). Nothing under
+`data/` is covered by that license (see Credits).
