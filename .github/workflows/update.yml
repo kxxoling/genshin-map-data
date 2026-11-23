@@ -91,9 +91,17 @@ jobs:
       - name: Notify consumer repo (bump submodule pointer and redeploy)
         if: steps.commit.outputs.real_change == 'true'
         run: |
-          curl -sf -X POST \
+          if [ -z "${{ vars.CONSUMER_REPO }}" ] || [ -z "${{ secrets.DISPATCH_TOKEN }}" ]; then
+            echo "::error::CONSUMER_REPO variable or DISPATCH_TOKEN secret is not set"
+            exit 1
+          fi
+          code=$(curl -sS -o /dev/stderr -w '%{http_code}' -X POST \
             -H "Authorization: Bearer ${{ secrets.DISPATCH_TOKEN }}" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ vars.CONSUMER_REPO }}/dispatches" \
-            -d '{"event_type": "map-data-updated"}'
+            -d '{"event_type": "map-data-updated"}')
+          if [ "$code" != 204 ]; then
+            echo "::error::repository_dispatch failed (HTTP $code)"
+            exit 1
+          fi
           echo "notified ${{ vars.CONSUMER_REPO }}"
