@@ -10,7 +10,7 @@ submodule.
 - `data/teyvat/labels.json` — label tree
 - `data/teyvat/points.json` — all points, sorted by id, one record per line
 - `data/teyvat/icons/` — marker icons (64px webp)
-- `data/teyvat/tiles/` — base-map tiles, full zoom pyramid (~73MB)
+- `data/teyvat/tiles/` — base-map tiles, full zoom pyramid (the bulk of the snapshot)
 
 Paths inside the snapshot are relative to `data/teyvat/`; consumers join them
 with their own mount base.
@@ -30,7 +30,7 @@ optional `game_version` override. Real changes also notify the consumer repo
 via `repository_dispatch` — prerequisites in this repo's Settings:
 
 - Variables → `CONSUMER_REPO` (e.g. `kxxoling/genshin-pix-map`)
-- Secrets → `DISPATCH_TOKEN` (PAT with `contents:read` + `actions:write`)
+- Secrets → `DISPATCH_TOKEN` (fine-grained PAT with Contents: write)
 
 Local run: `node scripts/fetch-official.mjs` (optional `GAME_VERSION=<version>`
 override).

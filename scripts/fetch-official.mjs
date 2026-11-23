@@ -268,7 +268,7 @@ for (let z = v2.min_zoom; z <= v2.max_zoom; z++) {
 }
 // Tiles only change together with map_version (the version hash covers the
 // whole tile set and is embedded in every tile URL). Same-version refreshes
-// skip the 13,770-tile download entirely - after checking the local set is
+// skip the full tile download entirely - after checking the local set is
 // complete, so a damaged checkout still repairs itself with a full pass.
 const localTileCount = existsSync(TILES_DIR) ? readdirSync(TILES_DIR).length : 0
 const tilesNeeded =

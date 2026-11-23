@@ -15,7 +15,7 @@ name: update-snapshot
 # Versions checked 2026-10: checkout@v7 / setup-node@v7 / node 24 (Active LTS)
 # Dispatch prerequisites (this repo's Settings):
 #   Variables -> CONSUMER_REPO: consumer repo full name (e.g. kxxoling/genshin-pix-map)
-#   Secrets   -> DISPATCH_TOKEN: PAT with contents:read + actions:write on it
+#   Secrets   -> DISPATCH_TOKEN: PAT with contents:write on it
 
 on:
   schedule:
