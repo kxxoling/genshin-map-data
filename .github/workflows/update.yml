@@ -26,6 +26,10 @@ on:
         description: 'Game version override, full semver (X.Y.Z) - use when the launcher API lags behind the live version'
         required: false
         default: ''
+      tile_concurrency:
+        description: 'Parallel tile downloads (default 12) - lower it if the CDN starts rejecting requests'
+        required: false
+        default: ''
 
 # Never let a scheduled run and a manual run fetch/commit concurrently
 concurrency:
@@ -58,6 +62,7 @@ jobs:
         run: node scripts/fetch-official.mjs
         env:
           GAME_VERSION: ${{ inputs.game_version }}
+          TILE_CONCURRENCY: ${{ inputs.tile_concurrency }}
 
       - name: Commit snapshot
         id: commit

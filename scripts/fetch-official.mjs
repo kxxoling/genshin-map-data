@@ -32,6 +32,15 @@ const MAPS = [
 // Sanity floors: never overwrite a healthy snapshot with a suspicious pull.
 const MIN_POINTS_RATIO = 0.9
 
+// Tile downloads are latency-bound (about a second per tile from a CI
+// runner), so throughput comes from parallel requests. TILE_CONCURRENCY
+// overrides the default for one run without touching the code.
+const envConcurrency = process.env.TILE_CONCURRENCY?.trim() || ''
+if (envConcurrency && !/^[1-9]\d*$/.test(envConcurrency)) {
+  fail(`TILE_CONCURRENCY must be a positive integer, got: ${envConcurrency}`)
+}
+const TILE_CONCURRENCY = Number(envConcurrency) || 12
+
 const API = 'https://waf-api-takumi.mihoyo.com/common/map_user/ys_obc'
 const HEADERS = {
   'User-Agent': 'Mozilla/5.0',
@@ -363,7 +372,7 @@ async function snapshotMap(map, gameVersion) {
         if (tileDone % 2000 === 0) console.log(`[${map.slug}] tiles: ${tileDone}/${tileJobs.length}`)
       }
     }
-    await Promise.all(Array.from({ length: 8 }, tileWorker))
+    await Promise.all(Array.from({ length: TILE_CONCURRENCY }, tileWorker))
     console.log(
       `[${map.slug}] tiles: ${tileKept} unchanged / ${tileWritten} updated (${(tileBytes / 1048576).toFixed(1)}MB written) / ${tileFailed} failed`,
     )

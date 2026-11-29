@@ -40,15 +40,16 @@ release exists, `diff-<prev>-<tag>.tar.gz` (changed files plus a
 ## Automation
 
 GitHub Actions checks weekly (Monday 08:00 UTC) and commits only when the
-snapshot actually changed; manual runs behave identically and accept an
-optional `game_version` override. Real changes also notify the consumer repo
-via `repository_dispatch` — prerequisites in this repo's Settings:
+snapshot actually changed; manual runs behave identically and accept
+optional `game_version` and `tile_concurrency` overrides. Real changes also
+notify the consumer repo via `repository_dispatch` — prerequisites in this
+repo's Settings:
 
 - Variables → `CONSUMER_REPO` (e.g. `kxxoling/genshin-pix-map`)
 - Secrets → `DISPATCH_TOKEN` (fine-grained PAT with Contents: write)
 
 Local run: `node scripts/fetch-official.mjs` (optional `GAME_VERSION=<version>`
-override).
+and `TILE_CONCURRENCY=<n>` overrides; tiles download 12 at a time).
 
 ## Credits
 
