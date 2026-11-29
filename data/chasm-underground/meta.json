@@ -10,9 +10,17 @@
     4096,
     4096
   ],
+  "originalMapSize": [
+    3072,
+    3072
+  ],
+  "padding": [
+    512,
+    512
+  ],
   "minZoom": -4,
   "maxZoom": 0,
   "tileUrlTemplate": "tiles/{x}_{y}_{suffix}.webp",
   "cdnTileUrlTemplate": "https://act-webstatic.mihoyo.com/ys-map-op/map/{mapId}/{mapVersion}/{x}_{y}_{suffix}.webp",
-  "fetchedAt": "2026-11-29T19:04:13.490Z"
+  "fetchedAt": "2026-11-29T21:59:53.867Z"
 }

@@ -2,36 +2,43 @@
   {
     "id": 2,
     "slug": "teyvat",
-    "name": "提瓦特大地图"
+    "name": "提瓦特大地图",
+    "icon": "teyvat/icons/475_191a621844575ee5b8e44035834d051f_3328806497146477608.png.webp"
   },
   {
     "id": 7,
     "slug": "enkanomiya",
-    "name": "渊下宫"
+    "name": "渊下宫",
+    "icon": "enkanomiya/icons/475_121343328c8ae81669c8bfc7d050900c_3556523525896709237.png.webp"
   },
   {
     "id": 9,
     "slug": "chasm-underground",
-    "name": "层岩巨渊·地下矿区"
+    "name": "层岩巨渊·地下矿区",
+    "icon": "chasm-underground/icons/9475_39df21756b613e71d0641084069e9a65_880380180181996151.png.webp"
   },
   {
     "id": 34,
     "slug": "sea-of-bygone-eras",
-    "name": "旧日之海"
+    "name": "旧日之海",
+    "icon": "sea-of-bygone-eras/icons/475_c4a1fd6a8780f29a38bb7710db38ac84_8152252986670625909.png.webp"
   },
   {
     "id": 36,
     "slug": "ancient-sacred-mountain",
-    "name": "远古圣山"
+    "name": "远古圣山",
+    "icon": "ancient-sacred-mountain/icons/531_0fd1e45e9d1aa172e4d0a4f306fa66b5_4940540135070826048.png.webp"
   },
   {
     "id": 37,
     "slug": "temple-of-space",
-    "name": "空之神殿"
+    "name": "空之神殿",
+    "icon": "temple-of-space/icons/435_36d17c77d73344c398bdf15e54e29479_6427764314577324075.png.webp"
   },
   {
     "id": 40,
     "slug": "frostmoon",
-    "name": "霜月"
+    "name": "霜月",
+    "icon": "frostmoon/icons/435_f606cc0b78c5cae1fd146a33a6525d1f_4055703050528841489.png.webp"
   }
 ]
