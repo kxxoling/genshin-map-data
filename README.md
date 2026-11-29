@@ -7,12 +7,21 @@ submodule.
 ## Contents
 
 Every map has its own directory under `data/`, and `data/maps.json` lists
-them (`id`, `slug`, `name`). Inside a map directory:
+them (`id`, `slug`, `name`, `icon`); `icon` is relative to `data/`. Inside a
+map directory:
 
-- `meta.json` — map metadata (versions, origin, canvas size, tile URL template)
-- `labels.json` — label tree
-- `points.json` — all points, sorted by id, one record per line
-- `icons/` — marker icons (64px webp)
+- `meta.json` — map metadata (versions, origin, canvas and image size, padding, tile URL template)
+- `labels.json` — label tree; a node may carry `aliasName` (search alias) and
+  `attrDefs` (definitions for points' `attrs`)
+- `points.json` — all points, sorted by id, one record per line. Every record has
+  `id`, `labelId`, `x`, `y` and any of the fields below, each omitted when 0 or empty:
+  - `z`: underwater depth level, only set for `iconSign` 2 and 3
+  - `iconSign`: official ground marker, 1 underground, 2 underwater, 3 flooded cave
+  - `areaId`: region id
+  - `groupId`, `floorId`: underground zone and the floor within it
+  - `attrs`: attribute id to option id, e.g. chest difficulty or enemy type; the
+    enclosing top-level category's `attrDefs` names both ids
+- `icons/` — marker icons and the map's own icon (64px webp)
 - `tiles/` — base-map tiles, full zoom pyramid (the bulk of the snapshot)
 
 | Directory | Map |
