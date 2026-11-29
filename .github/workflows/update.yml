@@ -78,7 +78,7 @@ jobs:
           # Real change = data not released yet: anything beyond meta.json
           # (which always bumps fetchedAt) changed since the latest release tag
           LATEST_TAG=$(git tag -l 'v*' | sort -V | tail -1)
-          if git diff --name-only "${LATEST_TAG:-HEAD}" HEAD -- data/ | grep -vqx 'data/teyvat/meta.json'; then
+          if git diff --name-only "${LATEST_TAG:-HEAD}" HEAD -- data/ | grep -vqE '^data/[^/]+/meta\.json$'; then
             echo "real_change=true" >> "$GITHUB_OUTPUT"
           fi
 

@@ -2,8 +2,8 @@
 // Snapshot pipeline for the official Genshin Impact web map.
 // Pulls the public anonymous API used by act.mihoyo.com's interactive map
 // (v3 map/info + v2 label/tree + v3 map/point/list) and mirrors label icons
-// and base-map tiles into data/<map>/, so the consumer app has zero runtime
-// dependency on miHoYo CDNs.
+// and base-map tiles into data/<map>/ (listed in data/maps.json), so the
+// consumer app has zero runtime dependency on miHoYo CDNs.
 //
 // Failure policy: fail fast and loud. A run with failed downloads must not
 // update meta.json, or the holes would go unnoticed until the next run.
@@ -15,12 +15,21 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DATA_DIR = resolve(ROOT, 'data')
 
-// Maps to snapshot, in order. The first one is the main map: its meta.json is
-// the reference for the recorded game version.
-const MAPS = [{ id: 2, slug: 'teyvat' }]
+// Maps to snapshot, in order: id is the API map_id, slug the directory under
+// data/. The first one is the main map - its meta.json is the reference for
+// the recorded game version, and the only one with an absolute point floor
+// (the standalone maps are far smaller).
+const MAPS = [
+  { id: 2, slug: 'teyvat', minPoints: 1000 },
+  { id: 7, slug: 'enkanomiya' },
+  { id: 9, slug: 'chasm-underground' },
+  { id: 34, slug: 'sea-of-bygone-eras' },
+  { id: 36, slug: 'ancient-sacred-mountain' },
+  { id: 37, slug: 'temple-of-space' },
+  { id: 40, slug: 'frostmoon' },
+]
 
 // Sanity floors: never overwrite a healthy snapshot with a suspicious pull.
-const MIN_POINTS = 1000
 const MIN_POINTS_RATIO = 0.9
 
 const API = 'https://waf-api-takumi.mihoyo.com/common/map_user/ys_obc'
@@ -124,12 +133,12 @@ function writeIfChanged(path, content) {
 }
 
 // --- Probes --------------------------------------------------------------------
-// Every run probes map/info and the game version (two cheap requests), then
-// refreshes the data. Refreshes are cheap by design - icons are reused when
-// their URL-derived file exists and tiles are skipped entirely unless
-// map_version changed - and every artifact (including meta.json and its
-// fetchedAt) is only written when its content actually changed, so a
-// no-change run leaves the repo byte-identical.
+// Every run probes the game version and, for each map, map/info plus the
+// label tree and point list, then refreshes the data. Refreshes are cheap by
+// design - icons are reused when their URL-derived file exists and tiles are
+// skipped entirely unless map_version changed - and every artifact (including
+// meta.json and its fetchedAt) is only written when its content actually
+// changed, so a no-change run leaves the repo byte-identical.
 // GAME_VERSION overrides the probed game version for when the launcher API
 // lags behind the live version; an empty string counts as unset
 // (workflow_dispatch passes '' for omitted inputs).
@@ -184,13 +193,16 @@ async function snapshotMap(map, gameVersion) {
 
   // --- Sanity checks ------------------------------------------------------------
   if (!tree?.length) fail(`[${map.slug}] label/tree returned an empty tree - aborting`)
-  if (points.length < MIN_POINTS) {
-    fail(`[${map.slug}] point/list returned only ${points.length} points (< ${MIN_POINTS}) - aborting`)
+  const minPoints = map.minPoints ?? 1
+  if (points.length < minPoints) {
+    fail(`[${map.slug}] point/list returned only ${points.length} points (< ${minPoints}) - aborting`)
   }
   let prevPointsCount = null
   if (existsSync(pointsPath)) {
     prevPointsCount = JSON.parse(readFileSync(pointsPath, 'utf8')).length
-    if (points.length < prevPointsCount * MIN_POINTS_RATIO) {
+    // The ratio floor is main-map only: the standalone maps are small enough
+    // that ordinary edits move their count by more than this.
+    if (map.minPoints && points.length < prevPointsCount * MIN_POINTS_RATIO) {
       fail(`[${map.slug}] point count dropped sharply: ${prevPointsCount} -> ${points.length} - aborting`)
     }
   }
@@ -412,6 +424,9 @@ async function snapshotMap(map, gameVersion) {
   }
 
   return {
+    id: map.id,
+    slug: map.slug,
+    name: info.name,
     changed: dataChanged || metaChanged,
     mapVersion: meta.mapVersion,
     prevMapVersion: prevMeta?.mapVersion ?? null,
@@ -432,9 +447,16 @@ for (const map of MAPS) {
 }
 const main = results[0]
 
+// Map index for consumers: which maps exist and where each one lives.
+writeIfChanged(
+  resolve(DATA_DIR, 'maps.json'),
+  `${JSON.stringify(results.map(({ id, slug, name }) => ({ id, slug, name })), null, 2)}\n`,
+)
+
 // Run summary for the release workflow (scripts/cut-release.sh): tag decision
 // inputs and changelog numbers. Written at the repo root on success only;
-// deliberately outside data/ so it is never committed.
+// deliberately outside data/ so it is never committed. The top-level numbers
+// describe the main map; `maps` has one entry per map.
 const summary = {
   timestamp: new Date().toISOString(),
   gameVersion,
@@ -449,6 +471,7 @@ const summary = {
   tilesKept: main.tilesKept,
   tilesFailed: main.tilesFailed,
   icons: main.icons,
+  maps: results,
 }
 
 writeFileSync(resolve(ROOT, 'snapshot-summary.json'), `${JSON.stringify(summary, null, 2)}\n`)
