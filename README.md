@@ -32,9 +32,10 @@ their own mount base. To add a map, give its id a `slug` in `MAPS` in
 ## Releases
 
 One release per game version, plus patch releases for data-only updates.
-Every release attaches `teyvat-full-<tag>.tar.gz` (complete snapshot) and,
-when a previous release exists, `teyvat-diff-<prev>-<tag>.tar.gz` (changed
-files plus a `DELETED.txt` manifest).
+Every release attaches `full-<tag>.tar.gz` (every map) and, when a previous
+release exists, `diff-<prev>-<tag>.tar.gz` (changed files plus a
+`DELETED.txt` manifest). Releases up to v7.2.2 call these `teyvat-full` and
+`teyvat-diff` and hold the main map only.
 
 ## Automation
 

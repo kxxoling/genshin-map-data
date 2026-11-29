@@ -6,8 +6,8 @@
 #   v<version>.<n>      data-only updates after that version's initial
 #                       release (the initial release is patch .0)
 # Assets per release:
-#   teyvat-full-<tag>.tar.gz            complete snapshot
-#   teyvat-diff-<prev>-<tag>.tar.gz     changed/added files since the previous
+#   full-<tag>.tar.gz                   every map under data/
+#   diff-<prev>-<tag>.tar.gz            changed/added files since the previous
 #                                       release tag, plus DELETED.txt listing
 #                                       removed files (tar cannot express
 #                                       deletions)
@@ -27,7 +27,7 @@ PREV_GAME=$(jq -r '.prevGameVersion // empty' "$SUMMARY")
 LATEST_TAG=$(git tag -l 'v*' | sort -V | tail -1)
 
 tag_exists() { git rev-parse -q --verify "refs/tags/$1" >/dev/null; }
-has_full_asset() { gh release view "$1" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx "teyvat-full-$1.tar.gz"; }
+has_full_asset() { gh release view "$1" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx "full-$1.tar.gz"; }
 
 # Major base for this release: current game version if known, otherwise the
 # latest existing tag with its patch component stripped. Patch .0 of the
@@ -48,7 +48,7 @@ NEW_GAME_VERSION=false
 # that tag silently.
 HEAD_TAG=$(git tag -l --points-at HEAD 'v[0-9]*' | sort -V | tail -1)
 if [ -n "$HEAD_TAG" ] && ! has_full_asset "$HEAD_TAG"; then
-  echo "release $HEAD_TAG is missing teyvat-full-${HEAD_TAG}.tar.gz - repair it manually" >&2
+  echo "release $HEAD_TAG is missing full-${HEAD_TAG}.tar.gz - repair it manually" >&2
   exit 1
 fi
 
@@ -79,8 +79,8 @@ if tag_exists "$TAG"; then
 fi
 
 # --- Assets -----------------------------------------------------------------
-FULL="teyvat-full-${TAG}.tar.gz"
-tar -czf "$FULL" data/teyvat
+FULL="full-${TAG}.tar.gz"
+tar -czf "$FULL" data
 ASSETS=("$FULL")
 
 if [ -n "$LATEST_TAG" ] && [ "$LATEST_TAG" != "$TAG" ]; then
@@ -95,7 +95,7 @@ if [ -n "$LATEST_TAG" ] && [ "$LATEST_TAG" != "$TAG" ]; then
     printf '%s\n' $DELETED >"$STAGE/DELETED.txt"
   fi
   if [ -n "$(ls -A "$STAGE")" ]; then
-    DIFF="teyvat-diff-${LATEST_TAG}-${TAG}.tar.gz"
+    DIFF="diff-${LATEST_TAG}-${TAG}.tar.gz"
     tar -czf "$DIFF" -C "$STAGE" .
     ASSETS+=("$DIFF")
   fi
@@ -115,7 +115,7 @@ NOTES=$(jq -r '
 TARGET="${NEW_SHA:-$(git rev-parse HEAD)}"
 
 gh release create "$TAG" \
-  --title "Teyvat snapshot ${TAG#v}" \
+  --title "Genshin Full ${TAG#v}" \
   --target "$TARGET" \
   --notes "$NOTES" \
   "${ASSETS[@]}"
