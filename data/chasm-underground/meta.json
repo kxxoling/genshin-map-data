@@ -1,0 +1,18 @@
+{
+  "mapId": 9,
+  "mapVersion": "96733f1194aed673f3cdafee4f56b2d2",
+  "gameVersion": "7.2.0",
+  "origin": [
+    2016,
+    1956
+  ],
+  "totalSize": [
+    4096,
+    4096
+  ],
+  "minZoom": -4,
+  "maxZoom": 0,
+  "tileUrlTemplate": "tiles/{x}_{y}_{suffix}.webp",
+  "cdnTileUrlTemplate": "https://act-webstatic.mihoyo.com/ys-map-op/map/{mapId}/{mapVersion}/{x}_{y}_{suffix}.webp",
+  "fetchedAt": "2026-11-29T19:04:13.490Z"
+}

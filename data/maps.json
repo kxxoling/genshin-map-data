@@ -1,0 +1,37 @@
+[
+  {
+    "id": 2,
+    "slug": "teyvat",
+    "name": "提瓦特大地图"
+  },
+  {
+    "id": 7,
+    "slug": "enkanomiya",
+    "name": "渊下宫"
+  },
+  {
+    "id": 9,
+    "slug": "chasm-underground",
+    "name": "层岩巨渊·地下矿区"
+  },
+  {
+    "id": 34,
+    "slug": "sea-of-bygone-eras",
+    "name": "旧日之海"
+  },
+  {
+    "id": 36,
+    "slug": "ancient-sacred-mountain",
+    "name": "远古圣山"
+  },
+  {
+    "id": 37,
+    "slug": "temple-of-space",
+    "name": "空之神殿"
+  },
+  {
+    "id": 40,
+    "slug": "frostmoon",
+    "name": "霜月"
+  }
+]
