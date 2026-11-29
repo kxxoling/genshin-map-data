@@ -11,10 +11,12 @@
 #                                       release tag, plus DELETED.txt listing
 #                                       removed files (tar cannot express
 #                                       deletions)
-# Environment: GH_TOKEN (repo), REAL_CHANGE ("true"/"false" from the commit
+# Environment: GH_TOKEN (repo), REAL_CHANGE ("true" from the commit
 # step), NEW_SHA (commit to tag; defaults to HEAD when no fresh commit was
 # made - the bootstrap case). Requires gh, jq, git with full history and
-# tags. Reads snapshot-summary.json written by scripts/fetch-official.mjs.
+# tags. Reads snapshot-summary.json written by scripts/fetch-official.mjs and
+# reports the release covering HEAD to GITHUB_OUTPUT (tag=<tag>) for the
+# notify step, whether cut here or already existing.
 set -euo pipefail
 
 SUMMARY=snapshot-summary.json
@@ -48,6 +50,14 @@ HEAD_TAG=$(git tag -l --points-at HEAD 'v[0-9]*' | sort -V | tail -1)
 if [ -n "$HEAD_TAG" ] && ! has_full_asset "$HEAD_TAG"; then
   echo "release $HEAD_TAG is missing teyvat-full-${HEAD_TAG}.tar.gz - repair it manually" >&2
   exit 1
+fi
+
+# Where a re-run lands (update.yml syncs main first): nothing is left to
+# release, but the notification may still be owed.
+if [ -n "$HEAD_TAG" ]; then
+  echo "tag=$HEAD_TAG" >> "${GITHUB_OUTPUT:-/dev/null}"
+  echo "HEAD already released as $HEAD_TAG - nothing to do"
+  exit 0
 fi
 
 TAG=""
@@ -109,4 +119,5 @@ gh release create "$TAG" \
   --target "$TARGET" \
   --notes "$NOTES" \
   "${ASSETS[@]}"
+echo "tag=$TAG" >> "${GITHUB_OUTPUT:-/dev/null}"
 echo "created release $TAG with assets: ${ASSETS[*]}"

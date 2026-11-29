@@ -10,7 +10,7 @@ name: update-snapshot
 # - Cuts a GitHub release per game version plus patch releases for data-only
 #   updates, with full and diff snapshot bundles attached
 # - On real changes, notifies the consumer repo via repository_dispatch
-#   (which bumps its submodule pointer and redeploys)
+#   (which bumps its submodule pointer and redeploys), and again on a re-run
 #
 # Versions checked 2026-10: checkout@v7 / setup-node@v7 / node 24 (Active LTS)
 # Dispatch prerequisites (this repo's Settings):
@@ -46,6 +46,10 @@ jobs:
         with:
           fetch-depth: 0
 
+      # A re-run starts from the commit that triggered its first attempt,
+      # which may already have pushed its snapshot commit
+      - run: git pull --ff-only
+
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -70,18 +74,19 @@ jobs:
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "new_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-            # Real change = anything beyond meta.json (which always bumps fetchedAt)
-            if git diff --name-only HEAD~1 HEAD -- data/ | grep -vqx 'data/teyvat/meta.json'; then
-              echo "real_change=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "real_change=false" >> "$GITHUB_OUTPUT"
-            fi
+          fi
+          # Real change = data not released yet: anything beyond meta.json
+          # (which always bumps fetchedAt) changed since the latest release tag
+          LATEST_TAG=$(git tag -l 'v*' | sort -V | tail -1)
+          if git diff --name-only "${LATEST_TAG:-HEAD}" HEAD -- data/ | grep -vqx 'data/teyvat/meta.json'; then
+            echo "real_change=true" >> "$GITHUB_OUTPUT"
           fi
 
       # Runs even without a fresh commit: the bootstrap branch in
       # cut-release.sh cuts the current version's initial release (tagging
       # HEAD) while no release tags exist yet.
       - name: Cut release
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
           REAL_CHANGE: ${{ steps.commit.outputs.real_change }}
@@ -89,7 +94,7 @@ jobs:
         run: bash scripts/cut-release.sh
 
       - name: Notify consumer repo (bump submodule pointer and redeploy)
-        if: steps.commit.outputs.real_change == 'true'
+        if: steps.release.outputs.tag && (steps.commit.outputs.real_change == 'true' || github.run_attempt > 1)
         run: |
           if [ -z "${{ vars.CONSUMER_REPO }}" ] || [ -z "${{ secrets.DISPATCH_TOKEN }}" ]; then
             echo "::error::CONSUMER_REPO variable or DISPATCH_TOKEN secret is not set"
