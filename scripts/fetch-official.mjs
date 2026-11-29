@@ -242,7 +242,9 @@ async function snapshotMap(map, gameVersion) {
     return `${new URL(url).pathname.replaceAll('/', '_').slice(-60)}.webp`
   }
 
-  const iconUrls = [...new Set(collectIcons(tree))]
+  // The map's own icon (the official switcher uses it) goes through the same
+  // pipeline; maps.json points at it.
+  const iconUrls = [...new Set([...collectIcons(tree), ...(info.icon ? [info.icon] : [])])]
   // Filenames derive from the URL tail; surface the (theoretical) collision
   // instead of silently overwriting one icon with another.
   const fileOwner = new Map()
@@ -382,9 +384,20 @@ async function snapshotMap(map, gameVersion) {
   }
 
   // --- JSON artifacts -----------------------------------------------------------
-  // Label tree: keep id/name/icon (pointing at the local snapshot)/children only.
+  // Label tree: keep id/name/icon (pointing at the local snapshot)/children,
+  // plus search aliases and the attribute definitions points' `attrs` refer to.
   function slimLabel(node) {
     const out = { id: node.id, name: node.name, icon: localByIcon.get(node.icon) ?? node.icon }
+    if (node.alias_name) out.aliasName = node.alias_name
+    // Attributes without a named option are unused placeholders upstream.
+    const attrDefs = (node.ext_attr_list ?? [])
+      .map((a) => ({
+        id: a.id,
+        name: a.name,
+        options: (a.children ?? []).filter((c) => c.name).map((c) => ({ id: c.id, name: c.name })),
+      }))
+      .filter((a) => a.options.length)
+    if (attrDefs.length) out.attrDefs = attrDefs
     if (node.children?.length) out.children = node.children.map(slimLabel)
     return out
   }
@@ -404,6 +417,13 @@ async function snapshotMap(map, gameVersion) {
         y: Math.round(p.y_pos * 100) / 100,
       }
       if (p.z_level) out.z = p.z_level
+      if (p.icon_sign) out.iconSign = p.icon_sign
+      if (p.area_id) out.areaId = p.area_id
+      if (p.point_group) {
+        out.groupId = p.point_group.group_id
+        out.floorId = p.point_group.floor_id
+      }
+      if (Object.keys(p.ext_attrs_map ?? {}).length) out.attrs = p.ext_attrs_map
       return out
     })
     .sort((a, b) => a.id - b.id)
@@ -424,6 +444,8 @@ async function snapshotMap(map, gameVersion) {
     ...(gameVersion ? { gameVersion } : {}),
     origin: v2.origin,
     totalSize: v2.total_size,
+    originalMapSize: v2.original_map_size,
+    padding: v2.padding,
     minZoom: v2.min_zoom,
     maxZoom: v2.max_zoom,
     tileUrlTemplate: 'tiles/{x}_{y}_{suffix}.webp',
@@ -448,6 +470,7 @@ async function snapshotMap(map, gameVersion) {
     id: map.id,
     slug: map.slug,
     name: info.name,
+    icon: info.icon ? `${map.slug}/${localByIcon.get(info.icon)}` : undefined,
     changed: dataChanged || metaChanged,
     mapVersion: meta.mapVersion,
     prevMapVersion: prevMeta?.mapVersion ?? null,
@@ -471,7 +494,7 @@ const main = results[0]
 // Map index for consumers: which maps exist and where each one lives.
 writeIfChanged(
   resolve(DATA_DIR, 'maps.json'),
-  `${JSON.stringify(results.map(({ id, slug, name }) => ({ id, slug, name })), null, 2)}\n`,
+  `${JSON.stringify(results.map(({ id, slug, name, icon }) => ({ id, slug, name, icon })), null, 2)}\n`,
 )
 
 // Run summary for the release workflow (scripts/cut-release.sh): tag decision
