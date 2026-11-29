@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 // Snapshot pipeline for the official Genshin Impact web map.
 // Pulls the public anonymous API used by act.mihoyo.com's interactive map
-// (v3 map/info + v2 label/tree + v3 map/point/list) and mirrors label icons
-// and base-map tiles into data/<map>/ (listed in data/maps.json), so the
-// consumer app has zero runtime dependency on miHoYo CDNs.
+// and mirrors its data into data/ (layout in the README), so the consumer app
+// has zero runtime dependency on miHoYo CDNs.
 //
 // Failure policy: fail fast and loud. A run with failed downloads must not
 // update meta.json, or the holes would go unnoticed until the next run.
@@ -147,12 +146,12 @@ function writeIfChanged(path, content) {
 const round2 = (n) => Math.round(Number(n) * 100) / 100
 
 // --- Probes --------------------------------------------------------------------
-// Every run probes the game version and, for each map, map/info plus the
-// label tree and point list, then refreshes the data. Refreshes are cheap by
-// design - icons are reused when their URL-derived file exists and tiles are
-// skipped entirely unless map_version changed - and every artifact (including
-// meta.json and its fetchedAt) is only written when its content actually
-// changed, so a no-change run leaves the repo byte-identical.
+// Every run probes the game version and every endpoint behind the README's
+// layout, then refreshes the data. Refreshes are cheap by design - icons are
+// reused when their URL-derived file exists, tiles are skipped entirely unless
+// map_version changed - and every artifact (including meta.json and its
+// fetchedAt) is only written when its content actually changed, so a no-change
+// run leaves the repo byte-identical.
 // GAME_VERSION overrides the probed game version for when the launcher API
 // lags behind the live version; an empty string counts as unset
 // (workflow_dispatch passes '' for omitted inputs).
@@ -208,9 +207,11 @@ async function snapshotMap(map, gameVersion) {
 
   const tree = (await getJson('v2/map/label/tree', map.id)).tree
   const points = (await getJson('v3/map/point/list', map.id)).point_list
+  const groups = (await getJson('v2/map/point_group', map.id))?.list
 
   // --- Sanity checks ------------------------------------------------------------
   if (!tree?.length) fail(`[${map.slug}] label/tree returned an empty tree - aborting`)
+  if (!Array.isArray(groups)) fail(`[${map.slug}] point_group returned no list - aborting`)
   const minPoints = map.minPoints ?? 1
   if (points.length < minPoints) {
     fail(`[${map.slug}] point/list returned only ${points.length} points (< ${minPoints}) - aborting`)
@@ -375,6 +376,31 @@ async function snapshotMap(map, gameVersion) {
     `[\n${slimPoints.map((p) => JSON.stringify(p)).join(',\n')}\n]\n`,
   )
 
+  // Layered zones: what points' groupId/floorId refer to. Zone and floor order
+  // are the API's - the official UI numbers floors by array index. One floor
+  // per line, like points. `entrances` are the points that open the floor, as
+  // the official entrance guide lists them.
+  const floorLine = (f) => {
+    const entrances = f.entrance_ids?.length ? `, "entrances": [${f.entrance_ids.join(', ')}]` : ''
+    return `      { "id": ${f.id}, "name": ${JSON.stringify(f.floor_name)}, "short": ${JSON.stringify(f.floor_name_short)}${entrances} }`
+  }
+  const groupJson = (g) =>
+    [
+      '  {',
+      `    "id": ${g.id},`,
+      `    "name": ${JSON.stringify(g.name)},`,
+      `    "groundName": ${JSON.stringify(g.g_floor_name)},`,
+      `    "entrance": [${round2(g.underground_entrance_x_pos)}, ${round2(g.underground_entrance_y_pos)}],`,
+      '    "floors": [',
+      (g.floors ?? []).map(floorLine).join(',\n'),
+      '    ]',
+      '  }',
+    ].join('\n')
+  const floorsChanged = writeIfChanged(
+    resolve(dir, 'floors.json'),
+    groups.length ? `[\n${groups.map(groupJson).join(',\n')}\n]\n` : '[]\n',
+  )
+
   // Meta is written last and only when something actually changed, with
   // fetchedAt excluded from the comparison so a timestamp alone never produces
   // a commit. Paths inside the snapshot are relative to the snapshot root;
@@ -402,7 +428,7 @@ async function snapshotMap(map, gameVersion) {
   }
   const metaChanged = JSON.stringify(stripTimestamp(meta)) !== JSON.stringify(stripTimestamp(prevMeta))
   const dataChanged =
-    iconsDownloaded > 0 || iconsCopied > 0 || tileWritten > 0 || labelsChanged || pointsChanged
+    iconsDownloaded > 0 || iconsCopied > 0 || tileWritten > 0 || labelsChanged || pointsChanged || floorsChanged
   if (dataChanged || metaChanged) {
     writeFileSync(metaPath, `${JSON.stringify(meta, null, 2)}\n`)
   } else {
