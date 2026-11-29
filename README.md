@@ -19,9 +19,16 @@ map directory:
   - `z`: underwater depth level, only set for `iconSign` 2 and 3
   - `iconSign`: official ground marker, 1 underground, 2 underwater, 3 flooded cave
   - `areaId`: region id
-  - `groupId`, `floorId`: underground zone and the floor within it
+  - `groupId`, `floorId`: layered zone and the floor within it (see `floors.json`)
   - `attrs`: attribute id to option id, e.g. chest difficulty or enemy type; the
     enclosing top-level category's `attrDefs` names both ids
+- `floors.json` — layered zones, in official order: `{ id, name, groundName,
+  entrance: [x, y], floors: [{ id, name, short, entrances?: [pointId, …] }]}`.
+  `floors` keeps the official order too (the map UI numbers floors by index);
+  `[]` when the map has none. Empty strings and `entrance: [0, 0]` mean the
+  official map has no value. `entrances` lists the points that open the floor -
+  what the official entrance guide highlights - and is omitted for floors
+  without one.
 - `icons/` — marker icons and the map's own icon (64px webp)
 - `tiles/` — base-map tiles, full zoom pyramid (the bulk of the snapshot)
 
