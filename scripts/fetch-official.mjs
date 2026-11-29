@@ -8,7 +8,7 @@
 // Failure policy: fail fast and loud. A run with failed downloads must not
 // update meta.json, or the holes would go unnoticed until the next run.
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -173,6 +173,10 @@ if (prevMainMeta && gameVersion !== prevMainMeta.gameVersion) {
   console.log(`Game version changed: ${prevMainMeta.gameVersion ?? 'unknown'} -> ${gameVersion}`)
 }
 
+// Icon files seen this run, by snapshot filename: every map shares the same
+// label tree, so a later map copies an icon an earlier one already has.
+const iconSources = new Map()
+
 async function snapshotMap(map, gameVersion) {
   const dir = resolve(DATA_DIR, map.slug)
   const metaPath = resolve(dir, 'meta.json')
@@ -244,6 +248,7 @@ async function snapshotMap(map, gameVersion) {
   const localByIcon = new Map()
   let iconDone = 0
   let iconsDownloaded = 0
+  let iconsCopied = 0
   const iconQueue = [...iconUrls]
   async function iconWorker() {
     for (;;) {
@@ -253,24 +258,28 @@ async function snapshotMap(map, gameVersion) {
       // webp-validated on write - reuse an existing file instead of
       // re-downloading it (same-version refreshes cost zero image requests).
       const file = iconFilename(url)
-      if (existsSync(resolve(ICON_DIR, file))) {
-        localByIcon.set(url, `icons/${file}`)
-        iconDone++
-        markProgress()
-        continue
+      const localPath = resolve(ICON_DIR, file)
+      if (!existsSync(localPath) && iconSources.has(file)) {
+        copyFileSync(iconSources.get(file), localPath)
+        iconsCopied++
       }
-      // OSS image processing params: 64px webp (originals can be hundreds of KB).
-      // searchParams.set() keeps the URL valid even if it already carries a query.
-      const u = new URL(url)
-      u.searchParams.set('x-oss-process', 'image/resize,w_64/quality,Q_90/format,webp')
-      const buf = await getBuffer(u)
-      if (!isWebp(buf)) fail(`[${map.slug}] icon response is not webp: ${url}`)
-      writeFileSync(resolve(ICON_DIR, file), buf)
+      if (!existsSync(localPath)) {
+        // OSS image processing params: 64px webp (originals can be hundreds of KB).
+        // searchParams.set() keeps the URL valid even if it already carries a query.
+        const u = new URL(url)
+        u.searchParams.set('x-oss-process', 'image/resize,w_64/quality,Q_90/format,webp')
+        const buf = await getBuffer(u)
+        if (!isWebp(buf)) fail(`[${map.slug}] icon response is not webp: ${url}`)
+        writeFileSync(localPath, buf)
+        iconsDownloaded++
+      }
+      iconSources.set(file, localPath)
       localByIcon.set(url, `icons/${file}`)
-      iconsDownloaded++
       iconDone++
       markProgress()
-      if (iconDone % 100 === 0) console.log(`[${map.slug}] icons: ${iconDone}/${iconUrls.length}`)
+      if (iconsDownloaded > 0 && iconDone % 100 === 0) {
+        console.log(`[${map.slug}] icons: ${iconDone}/${iconUrls.length}`)
+      }
     }
   }
   try {
@@ -280,7 +289,9 @@ async function snapshotMap(map, gameVersion) {
     // reference would be broken in the browser anyway. Fail and retry next run.
     fail(`[${map.slug}] icon download failed after retries: ${e.message} - aborting`)
   }
-  console.log(`[${map.slug}] icons: ${localByIcon.size}/${iconUrls.length} present (${iconsDownloaded} downloaded)`)
+  console.log(
+    `[${map.slug}] icons: ${localByIcon.size}/${iconUrls.length} present (${iconsDownloaded} downloaded, ${iconsCopied} copied)`,
+  )
 
   // --- Tile snapshot ------------------------------------------------------------
   // Download the full zoom pyramid. Tiles are stored by grid position and
@@ -416,7 +427,8 @@ async function snapshotMap(map, gameVersion) {
     return rest
   }
   const metaChanged = JSON.stringify(stripTimestamp(meta)) !== JSON.stringify(stripTimestamp(prevMeta))
-  const dataChanged = iconsDownloaded > 0 || tileWritten > 0 || labelsChanged || pointsChanged
+  const dataChanged =
+    iconsDownloaded > 0 || iconsCopied > 0 || tileWritten > 0 || labelsChanged || pointsChanged
   if (dataChanged || metaChanged) {
     writeFileSync(metaPath, `${JSON.stringify(meta, null, 2)}\n`)
   } else {
