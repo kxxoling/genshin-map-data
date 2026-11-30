@@ -33,6 +33,14 @@ map directory:
   them as fly-to targets: a tree of `{ id, name, bounds, children }` in official
   order, roots also carrying `areaId`; the name is drawn at the centre of
   `bounds`, and picking a place flies the official map to `bounds`
+- `details.json` — the official per-point notes, one record per fetched point
+  and one per line: `{ pointId, content?, img?, video?: { url, cover?, duration? },
+  links?: [{ text, url }] }`; `{"pointId":123}` means the point has none. Each
+  run fetches details for up to 15000 points that have no record yet, for points
+  added in the last 60 days and for a rotating 1/26 of the rest, so a fresh
+  checkout fills up over a few runs. Screenshots stay on miHoYo's image host
+  (several MB each): append `?x-oss-process=image/resize,w_640/format,webp` to
+  an `img` URL for a thumbnail.
 - `icons/` — marker icons and the map's own icon (64px webp)
 - `tiles/` — base-map tiles, full zoom pyramid (the bulk of the snapshot)
 
@@ -88,15 +96,16 @@ release exists, `diff-<prev>-<tag>.tar.gz` (changed files plus a
 
 GitHub Actions checks weekly (Monday 08:00 UTC) and commits only when the
 snapshot actually changed; manual runs behave identically and accept
-optional `game_version` and `tile_concurrency` overrides. Real changes also
-notify the consumer repo via `repository_dispatch` — prerequisites in this
-repo's Settings:
+optional `game_version`, `tile_concurrency`, `detail_concurrency` and
+`point_detail_budget` overrides. Real changes also notify the consumer repo
+via `repository_dispatch` — prerequisites in this repo's Settings:
 
 - Variables → `CONSUMER_REPO` (e.g. `kxxoling/genshin-pix-map`)
 - Secrets → `DISPATCH_TOKEN` (fine-grained PAT with Contents: write)
 
-Local run: `node scripts/fetch-official.mjs` (optional `GAME_VERSION=<version>`
-and `TILE_CONCURRENCY=<n>` overrides; tiles download 12 at a time).
+Local run: `node scripts/fetch-official.mjs` (optional `GAME_VERSION=<version>`,
+`TILE_CONCURRENCY=<n>`, `DETAIL_CONCURRENCY=<n>` and `POINT_DETAIL_BUDGET=<n>`
+overrides; tiles download 12 at a time).
 
 ## Credits
 

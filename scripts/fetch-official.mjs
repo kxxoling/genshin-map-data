@@ -31,14 +31,29 @@ const MAPS = [
 // Sanity floors: never overwrite a healthy snapshot with a suspicious pull.
 const MIN_POINTS_RATIO = 0.9
 
-// Tile downloads are latency-bound (about a second per tile from a CI
-// runner), so throughput comes from parallel requests. TILE_CONCURRENCY
-// overrides the default for one run without touching the code.
-const envConcurrency = process.env.TILE_CONCURRENCY?.trim() || ''
-if (envConcurrency && !/^[1-9]\d*$/.test(envConcurrency)) {
-  fail(`TILE_CONCURRENCY must be a positive integer, got: ${envConcurrency}`)
+// Integer from the environment, or the default when unset or empty.
+function envInt(name, fallback, min) {
+  const value = process.env[name]?.trim() || ''
+  if (value && (!/^\d+$/.test(value) || Number(value) < min)) {
+    fail(`${name} must be an integer >= ${min}, got: ${value}`)
+  }
+  return value ? Number(value) : fallback
 }
-const TILE_CONCURRENCY = Number(envConcurrency) || 12
+
+// Tile downloads are latency-bound (about a second per tile from a CI
+// runner), so throughput comes from parallel requests. The concurrency
+// variables override their defaults for one run without touching the code.
+const TILE_CONCURRENCY = envInt('TILE_CONCURRENCY', 12, 1)
+
+// Point details (v1 map/point/info) cost one slow request each (about 1.4s),
+// so a run fetches a bounded slice per map: points without a record yet
+// (newest first, at most POINT_DETAIL_BUDGET), then points created recently
+// (edits cluster after creation) and a rotating share of the rest. A failed
+// request leaves the point for the next run instead of failing the snapshot.
+const DETAIL_CONCURRENCY = envInt('DETAIL_CONCURRENCY', 12, 1)
+const DETAIL_BUDGET = envInt('POINT_DETAIL_BUDGET', 15000, 0)
+const DETAIL_RECENT_DAYS = 60
+const DETAIL_SLICES = 26
 
 const API = 'https://waf-api-takumi.mihoyo.com/common/map_user/ys_obc'
 const HEADERS = {
@@ -83,9 +98,9 @@ async function fetchWithRetry(url, tries = 3, timeoutMs = 30_000) {
   throw lastErr
 }
 
-async function getJson(path, mapId) {
+async function getJson(path, mapId, extra = '') {
   const json = await (
-    await fetchWithRetry(`${API}/${path}?map_id=${mapId}&app_sn=ys_obc&lang=zh-cn`)
+    await fetchWithRetry(`${API}/${path}?map_id=${mapId}&app_sn=ys_obc&lang=zh-cn${extra}`)
   ).json()
   if (json.retcode !== 0) throw new Error(`${path} retcode=${json.retcode} ${json.message}`)
   return json.data
@@ -149,9 +164,9 @@ const round2 = (n) => Math.round(Number(n) * 100) / 100
 // Every run probes the game version and every endpoint behind the README's
 // layout, then refreshes the data. Refreshes are cheap by design - icons are
 // reused when their URL-derived file exists, tiles are skipped entirely unless
-// map_version changed - and every artifact (including meta.json and its
-// fetchedAt) is only written when its content actually changed, so a no-change
-// run leaves the repo byte-identical.
+// map_version changed, point details come in a bounded slice - and every
+// artifact (including meta.json and its fetchedAt) is only written when its
+// content actually changed, so a no-change run leaves the repo byte-identical.
 // GAME_VERSION overrides the probed game version for when the launcher API
 // lags behind the live version; an empty string counts as unset
 // (workflow_dispatch passes '' for omitted inputs).
@@ -416,6 +431,75 @@ async function snapshotMap(map, gameVersion) {
     `${JSON.stringify(locations.map(slimLocation), null, 2)}\n`,
   )
 
+  // Point details: one record per fetched point, empty when the point has
+  // none, so "has a record" is exactly "was fetched". Records of points that
+  // disappeared upstream are dropped.
+  const detailsPath = resolve(dir, 'details.json')
+  const details = new Map(
+    (existsSync(detailsPath) ? JSON.parse(readFileSync(detailsPath, 'utf8')) : []).map((d) => [
+      d.pointId,
+      d,
+    ]),
+  )
+  const liveIds = new Set(slimPoints.map((p) => p.id))
+  for (const id of details.keys()) {
+    if (!liveIds.has(id)) details.delete(id)
+  }
+  // Newest first, so a backlog fills in from the freshest content.
+  const unfetched = slimPoints.filter((p) => !details.has(p.id)).reverse()
+  const detailsDeferred = Math.max(0, unfetched.length - DETAIL_BUDGET)
+  // No refreshes while a backlog is left: the unfetched points already cover
+  // the recent ones.
+  const week = Math.floor(Date.now() / (7 * 86_400_000))
+  const refresh = detailsDeferred
+    ? []
+    : slimPoints.filter((p) => {
+        if (!details.has(p.id)) return false
+        const ageDays = (Date.now() - Date.parse(`${p.ctime}T00:00:00+08:00`)) / 86_400_000
+        return ageDays <= DETAIL_RECENT_DAYS || p.id % DETAIL_SLICES === week % DETAIL_SLICES
+      })
+  const detailQueue = [...unfetched.slice(0, DETAIL_BUDGET), ...refresh]
+  let detailsFetched = 0
+  let detailsFailed = 0
+  async function detailWorker() {
+    for (;;) {
+      const p = detailQueue.shift()
+      if (!p) return
+      try {
+        const info = (await getJson('v1/map/point/info', map.id, `&point_id=${p.id}`))?.info
+        if (!info) throw new Error('no info')
+        const out = { pointId: p.id }
+        if (info.content) out.content = info.content
+        if (info.img) out.img = info.img
+        const videoUrl = info.video?.detail?.urls?.[0]?.url
+        if (videoUrl || info.video?.cover_url || info.video?.duration) {
+          out.video = {
+            url: videoUrl,
+            ...(info.video.cover_url ? { cover: info.video.cover_url } : {}),
+            ...(info.video.duration ? { duration: info.video.duration } : {}),
+          }
+        }
+        if (info.url_list?.length) out.links = info.url_list.map(({ text, url }) => ({ text, url }))
+        details.set(p.id, out)
+        detailsFetched++
+      } catch {
+        detailsFailed++
+      }
+      markProgress()
+    }
+  }
+  await Promise.all(Array.from({ length: DETAIL_CONCURRENCY }, detailWorker))
+  const detailLines = [...details.values()]
+    .sort((a, b) => a.pointId - b.pointId)
+    .map((d) => JSON.stringify(d))
+  const detailsChanged = writeIfChanged(
+    detailsPath,
+    detailLines.length ? `[\n${detailLines.join(',\n')}\n]\n` : '[]\n',
+  )
+  console.log(
+    `[${map.slug}] details: ${detailsFetched} fetched, ${detailsFailed} failed, ${detailsDeferred} deferred to the next run (${details.size} records)`,
+  )
+
   // Meta is written last and only when something actually changed, with
   // fetchedAt excluded from the comparison so a timestamp alone never produces
   // a commit. Paths inside the snapshot are relative to the snapshot root;
@@ -449,7 +533,8 @@ async function snapshotMap(map, gameVersion) {
     labelsChanged ||
     pointsChanged ||
     floorsChanged ||
-    locationsChanged
+    locationsChanged ||
+    detailsChanged
   if (dataChanged || metaChanged) {
     writeFileSync(metaPath, `${JSON.stringify(meta, null, 2)}\n`)
   } else {
@@ -472,6 +557,9 @@ async function snapshotMap(map, gameVersion) {
     tilesKept: tileKept,
     tilesFailed: tileFailed,
     icons: localByIcon.size,
+    detailsFetched,
+    detailsFailed,
+    detailsDeferred,
   }
 }
 
@@ -630,7 +718,9 @@ writeIfChanged(
 // Run summary for the release workflow (scripts/cut-release.sh): tag decision
 // inputs and changelog numbers. Written at the repo root on success only;
 // deliberately outside data/ so it is never committed. The top-level numbers
-// describe the main map; `maps` has one entry per map.
+// describe the main map; `maps` has one entry per map. detailsHealthy is what
+// update.yml turns into a red run: sporadic detail failures are fine, a mass
+// failure means the endpoint broke.
 const summary = {
   timestamp: new Date().toISOString(),
   gameVersion,
@@ -645,6 +735,7 @@ const summary = {
   tilesKept: main.tilesKept,
   tilesFailed: main.tilesFailed,
   icons: main.icons,
+  detailsHealthy: results.every((r) => r.detailsFailed * 10 <= r.detailsFetched + r.detailsFailed),
   maps: results,
 }
 
