@@ -141,6 +141,11 @@ function writeIfChanged(path, content) {
   return true
 }
 
+// Every coordinate is rounded to 2 decimals. That keeps output canonical -
+// equal data always serializes to equal bytes - whatever float noise the API
+// sends.
+const round2 = (n) => Math.round(Number(n) * 100) / 100
+
 // --- Probes --------------------------------------------------------------------
 // Every run probes the game version and, for each map, map/info plus the
 // label tree and point list, then refreshes the data. Refreshes are cheap by
@@ -349,8 +354,8 @@ async function snapshotMap(map, gameVersion) {
       const out = {
         id: p.id,
         labelId: p.label_id,
-        x: Math.round(p.x_pos * 100) / 100,
-        y: Math.round(p.y_pos * 100) / 100,
+        x: round2(p.x_pos),
+        y: round2(p.y_pos),
       }
       if (p.z_level) out.z = p.z_level
       if (p.icon_sign) out.iconSign = p.icon_sign
