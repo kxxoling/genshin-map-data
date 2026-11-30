@@ -223,13 +223,6 @@ async function snapshotMap(map, gameVersion) {
   mkdirSync(dir, { recursive: true })
 
   // --- Icon snapshot ------------------------------------------------------------
-  // Download every label icon locally (the act-upload host has no CORS, so
-  // browsers cannot fetch it directly). Snapshotting also pins versions: the
-  // consumer app ends up with zero runtime image dependencies. Concurrency is
-  // limited to stay polite to the CDN.
-  const ICON_DIR = resolve(dir, 'icons')
-  mkdirSync(ICON_DIR, { recursive: true })
-
   function collectIcons(nodes, out = []) {
     for (const n of nodes) {
       if (n.icon) out.push(n.icon)
@@ -238,70 +231,13 @@ async function snapshotMap(map, gameVersion) {
     return out
   }
 
-  function iconFilename(url) {
-    return `${new URL(url).pathname.replaceAll('/', '_').slice(-60)}.webp`
-  }
-
   // The map's own icon (the official switcher uses it) goes through the same
   // pipeline; maps.json points at it.
   const iconUrls = [...new Set([...collectIcons(tree), ...(info.icon ? [info.icon] : [])])]
-  // Filenames derive from the URL tail; surface the (theoretical) collision
-  // instead of silently overwriting one icon with another.
-  const fileOwner = new Map()
-  for (const url of iconUrls) {
-    const file = iconFilename(url)
-    if (fileOwner.has(file) && fileOwner.get(file) !== url) {
-      fail(`[${map.slug}] icon filename collision on ${file} - aborting`)
-    }
-    fileOwner.set(file, url)
-  }
-
-  const localByIcon = new Map()
-  let iconDone = 0
-  let iconsDownloaded = 0
-  let iconsCopied = 0
-  const iconQueue = [...iconUrls]
-  async function iconWorker() {
-    for (;;) {
-      const url = iconQueue.shift()
-      if (!url) return
-      // Snapshot filenames derive from the URL and committed files were
-      // webp-validated on write - reuse an existing file instead of
-      // re-downloading it (same-version refreshes cost zero image requests).
-      const file = iconFilename(url)
-      const localPath = resolve(ICON_DIR, file)
-      if (!existsSync(localPath) && iconSources.has(file)) {
-        copyFileSync(iconSources.get(file), localPath)
-        iconsCopied++
-      }
-      if (!existsSync(localPath)) {
-        // OSS image processing params: 64px webp (originals can be hundreds of KB).
-        // searchParams.set() keeps the URL valid even if it already carries a query.
-        const u = new URL(url)
-        u.searchParams.set('x-oss-process', 'image/resize,w_64/quality,Q_90/format,webp')
-        const buf = await getBuffer(u)
-        if (!isWebp(buf)) fail(`[${map.slug}] icon response is not webp: ${url}`)
-        writeFileSync(localPath, buf)
-        iconsDownloaded++
-      }
-      iconSources.set(file, localPath)
-      localByIcon.set(url, `icons/${file}`)
-      iconDone++
-      markProgress()
-      if (iconsDownloaded > 0 && iconDone % 100 === 0) {
-        console.log(`[${map.slug}] icons: ${iconDone}/${iconUrls.length}`)
-      }
-    }
-  }
-  try {
-    await Promise.all(Array.from({ length: 6 }, iconWorker))
-  } catch (e) {
-    // No remote-URL fallback here on purpose: the host has no CORS, so a remote
-    // reference would be broken in the browser anyway. Fail and retry next run.
-    fail(`[${map.slug}] icon download failed after retries: ${e.message} - aborting`)
-  }
-  console.log(
-    `[${map.slug}] icons: ${localByIcon.size}/${iconUrls.length} present (${iconsDownloaded} downloaded, ${iconsCopied} copied)`,
+  const { localByIcon, iconsDownloaded, iconsCopied } = await snapshotIcons(
+    map.slug,
+    resolve(dir, 'icons'),
+    iconUrls,
   )
 
   // --- Tile snapshot ------------------------------------------------------------
@@ -483,6 +419,78 @@ async function snapshotMap(map, gameVersion) {
     tilesFailed: tileFailed,
     icons: localByIcon.size,
   }
+}
+
+function iconFilename(url) {
+  return `${new URL(url).pathname.replaceAll('/', '_').slice(-60)}.webp`
+}
+
+// Snapshot every icon URL into iconDir (always named "icons") as 64px webp;
+// returns url -> path relative to iconDir's parent. Icons are mirrored because
+// their host has no CORS and because pinning them leaves the consumer app with
+// zero runtime image dependencies. Concurrency is limited to stay polite to the
+// CDN.
+async function snapshotIcons(slug, iconDir, iconUrls) {
+  mkdirSync(iconDir, { recursive: true })
+  // Filenames derive from the URL tail; surface the (theoretical) collision
+  // instead of silently overwriting one icon with another.
+  const fileOwner = new Map()
+  for (const url of iconUrls) {
+    const file = iconFilename(url)
+    if (fileOwner.has(file) && fileOwner.get(file) !== url) {
+      fail(`[${slug}] icon filename collision on ${file} - aborting`)
+    }
+    fileOwner.set(file, url)
+  }
+
+  const localByIcon = new Map()
+  let iconDone = 0
+  let iconsDownloaded = 0
+  let iconsCopied = 0
+  const iconQueue = [...iconUrls]
+  async function iconWorker() {
+    for (;;) {
+      const url = iconQueue.shift()
+      if (!url) return
+      // Snapshot filenames derive from the URL and committed files were
+      // webp-validated on write - reuse an existing file instead of
+      // re-downloading it (same-version refreshes cost zero image requests).
+      const file = iconFilename(url)
+      const localPath = resolve(iconDir, file)
+      if (!existsSync(localPath) && iconSources.has(file)) {
+        copyFileSync(iconSources.get(file), localPath)
+        iconsCopied++
+      }
+      if (!existsSync(localPath)) {
+        // OSS image processing params: 64px webp (originals can be hundreds of KB).
+        // searchParams.set() keeps the URL valid even if it already carries a query.
+        const u = new URL(url)
+        u.searchParams.set('x-oss-process', 'image/resize,w_64/quality,Q_90/format,webp')
+        const buf = await getBuffer(u)
+        if (!isWebp(buf)) fail(`[${slug}] icon response is not webp: ${url}`)
+        writeFileSync(localPath, buf)
+        iconsDownloaded++
+      }
+      iconSources.set(file, localPath)
+      localByIcon.set(url, `icons/${file}`)
+      iconDone++
+      markProgress()
+      if (iconsDownloaded > 0 && iconDone % 100 === 0) {
+        console.log(`[${slug}] icons: ${iconDone}/${iconUrls.length}`)
+      }
+    }
+  }
+  try {
+    await Promise.all(Array.from({ length: 6 }, iconWorker))
+  } catch (e) {
+    // No remote-URL fallback here on purpose: the host has no CORS, so a remote
+    // reference would be broken in the browser anyway. Fail and retry next run.
+    fail(`[${slug}] icon download failed after retries: ${e.message} - aborting`)
+  }
+  console.log(
+    `[${slug}] icons: ${localByIcon.size}/${iconUrls.length} present (${iconsDownloaded} downloaded, ${iconsCopied} copied)`,
+  )
+  return { localByIcon, iconsDownloaded, iconsCopied }
 }
 
 const results = []
