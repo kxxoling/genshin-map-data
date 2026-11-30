@@ -208,10 +208,12 @@ async function snapshotMap(map, gameVersion) {
   const tree = (await getJson('v2/map/label/tree', map.id)).tree
   const points = (await getJson('v3/map/point/list', map.id)).point_list
   const groups = (await getJson('v2/map/point_group', map.id))?.list
+  const locations = (await getJson('v1/map/map_anchor/list', map.id))?.list
 
   // --- Sanity checks ------------------------------------------------------------
   if (!tree?.length) fail(`[${map.slug}] label/tree returned an empty tree - aborting`)
   if (!Array.isArray(groups)) fail(`[${map.slug}] point_group returned no list - aborting`)
+  if (!Array.isArray(locations)) fail(`[${map.slug}] map_anchor/list returned no list - API shape changed?`)
   const minPoints = map.minPoints ?? 1
   if (points.length < minPoints) {
     fail(`[${map.slug}] point/list returned only ${points.length} points (< ${minPoints}) - aborting`)
@@ -401,6 +403,19 @@ async function snapshotMap(map, gameVersion) {
     groups.length ? `[\n${groups.map(groupJson).join(',\n')}\n]\n` : '[]\n',
   )
 
+  // Named places: the official map draws them as labels and offers them as
+  // fly-to targets. API order again; ids come back as strings.
+  function slimLocation(n) {
+    const out = { id: Number(n.id), name: n.name, bounds: [n.l_x, n.l_y, n.r_x, n.r_y].map(round2) }
+    if (n.area_id) out.areaId = n.area_id
+    if (n.children?.length) out.children = n.children.map(slimLocation)
+    return out
+  }
+  const locationsChanged = writeIfChanged(
+    resolve(dir, 'locations.json'),
+    `${JSON.stringify(locations.map(slimLocation), null, 2)}\n`,
+  )
+
   // Meta is written last and only when something actually changed, with
   // fetchedAt excluded from the comparison so a timestamp alone never produces
   // a commit. Paths inside the snapshot are relative to the snapshot root;
@@ -428,7 +443,13 @@ async function snapshotMap(map, gameVersion) {
   }
   const metaChanged = JSON.stringify(stripTimestamp(meta)) !== JSON.stringify(stripTimestamp(prevMeta))
   const dataChanged =
-    iconsDownloaded > 0 || iconsCopied > 0 || tileWritten > 0 || labelsChanged || pointsChanged || floorsChanged
+    iconsDownloaded > 0 ||
+    iconsCopied > 0 ||
+    tileWritten > 0 ||
+    labelsChanged ||
+    pointsChanged ||
+    floorsChanged ||
+    locationsChanged
   if (dataChanged || metaChanged) {
     writeFileSync(metaPath, `${JSON.stringify(meta, null, 2)}\n`)
   } else {
