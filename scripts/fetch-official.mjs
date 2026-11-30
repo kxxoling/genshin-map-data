@@ -559,6 +559,36 @@ writeIfChanged(
   `${JSON.stringify(results.map(({ id, slug, name, icon }) => ({ id, slug, name, icon })), null, 2)}\n`,
 )
 
+// --- Tables that span every map ------------------------------------------------
+// Their icons sit next to them in data/icons/.
+const TABLE_ICON_DIR = resolve(DATA_DIR, 'icons')
+
+// Regions: what points' areaId refers to. One list serves every map; each
+// entry carries the region's extent on its own map.
+const areas = (await getJson('v1/map/get_area_pageLabel', main.id))?.list
+if (!Array.isArray(areas)) fail('[areas] get_area_pageLabel returned no list - API shape changed?')
+const { localByIcon: areaIconBy } = await snapshotIcons(
+  'areas',
+  TABLE_ICON_DIR,
+  areas.flatMap((a) => [a.pc_icon_url, a.pc_icon_url2, a.pc_icon_url3]),
+)
+writeIfChanged(
+  resolve(DATA_DIR, 'areas.json'),
+  `[\n${areas
+    .map((a) =>
+      JSON.stringify({
+        id: a.id,
+        name: a.name,
+        mapId: a.map_id,
+        bounds: [a.l_x, a.l_y, a.r_x, a.r_y].map(round2),
+        icon: areaIconBy.get(a.pc_icon_url),
+        activeIcon: areaIconBy.get(a.pc_icon_url2),
+        inactiveIcon: areaIconBy.get(a.pc_icon_url3),
+      }),
+    )
+    .join(',\n')}\n]\n`,
+)
+
 // Run summary for the release workflow (scripts/cut-release.sh): tag decision
 // inputs and changelog numbers. Written at the repo root on success only;
 // deliberately outside data/ so it is never committed. The top-level numbers

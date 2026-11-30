@@ -18,7 +18,7 @@ map directory:
   API in UTC+8) and any of the fields below, each omitted when 0 or empty:
   - `z`: underwater depth level, only set for `iconSign` 2 and 3
   - `iconSign`: official ground marker, 1 underground, 2 underwater, 3 flooded cave
-  - `areaId`: region id
+  - `areaId`: region id (see `areas.json`)
   - `groupId`, `floorId`: layered zone and the floor within it (see `floors.json`)
   - `attrs`: attribute id to option id, e.g. chest difficulty or enemy type; the
     enclosing top-level category's `attrDefs` names both ids
@@ -35,6 +35,14 @@ map directory:
   `bounds`, and picking a place flies the official map to `bounds`
 - `icons/` — marker icons and the map's own icon (64px webp)
 - `tiles/` — base-map tiles, full zoom pyramid (the bulk of the snapshot)
+
+Tables that span every map live at the root of `data/`; their icons are in
+`data/icons/` (paths relative to `data/`):
+
+- `areas.json` — the regions behind points' `areaId`, one per line: `{ id, name,
+  mapId, bounds, icon, activeIcon, inactiveIcon }`; `bounds` is in the
+  coordinates of map `mapId` and is the window the official map opens when the
+  region is picked, the icons are the official region switcher's
 
 | Directory | Map |
 |---|---|
