@@ -38,6 +38,10 @@ Paths inside a map directory are relative to it; consumers join them with
 their own mount base. To add a map, give its id a `slug` in `MAPS` in
 `scripts/fetch-official.mjs`.
 
+All JSON is deterministic: a given set of data always serializes to the same
+bytes (coordinates rounded to 2 decimals, records sorted by id or kept in
+official order), and a file is rewritten only when those bytes change.
+
 ## Releases
 
 One release per game version, plus patch releases for data-only updates.
