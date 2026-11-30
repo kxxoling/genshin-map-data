@@ -547,6 +547,16 @@ async function snapshotIcons(slug, iconDir, iconUrls) {
   return { localByIcon, iconsDownloaded, iconsCopied }
 }
 
+// A map published upstream but missing from MAPS would silently stay
+// unsnapshotted, so fail loudly instead. node_type 2 marks a real map.
+const published = (await getJson('v1/map/list', MAPS[0].id))?.all_map_list
+if (!Array.isArray(published)) fail('[maps] v1/map/list returned no all_map_list - API shape changed?')
+for (const m of published) {
+  if (m.node_type === 2 && !MAPS.some((known) => known.id === m.id)) {
+    fail(`[maps] upstream published map ${m.id} (${m.name}) but MAPS does not list it - add it`)
+  }
+}
+
 const results = []
 for (const map of MAPS) {
   results.push(await snapshotMap(map, gameVersion))

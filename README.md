@@ -63,7 +63,8 @@ Tables that span every map live at the root of `data/`; their icons are in
 
 Paths inside a map directory are relative to it; consumers join them with
 their own mount base. To add a map, give its id a `slug` in `MAPS` in
-`scripts/fetch-official.mjs`.
+`scripts/fetch-official.mjs` - a run fails as soon as upstream publishes a map
+`MAPS` does not list.
 
 All JSON is deterministic: a given set of data always serializes to the same
 bytes (coordinates rounded to 2 decimals, records sorted by id or kept in
