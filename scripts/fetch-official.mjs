@@ -589,6 +589,34 @@ writeIfChanged(
     .join(',\n')}\n]\n`,
 )
 
+// Characters and weapons with the labels of their ascension materials (the
+// official "cultivation materials" picker).
+const gameItems = await getJson('v1/map/game_item', main.id)
+const itemLists = ['avatar', 'weapon'].map((kind) => {
+  const list = gameItems?.[kind]?.list
+  if (!Array.isArray(list)) fail(`[items] game_item has no ${kind}.list - API shape changed?`)
+  return list
+})
+const { localByIcon: itemIconBy } = await snapshotIcons(
+  'items',
+  TABLE_ICON_DIR,
+  [...new Set(itemLists.flat().map((i) => i.icon))],
+)
+const itemLine = (i) =>
+  JSON.stringify({
+    id: i.item_id,
+    name: i.name,
+    attr: i.attr,
+    rarity: i.level,
+    labels: i.labels,
+    icon: itemIconBy.get(i.icon),
+  })
+const section = (list) => `[\n${list.map((i) => `    ${itemLine(i)}`).join(',\n')}\n  ]`
+writeIfChanged(
+  resolve(DATA_DIR, 'items.json'),
+  `{\n  "avatars": ${section(itemLists[0])},\n  "weapons": ${section(itemLists[1])}\n}\n`,
+)
+
 // Run summary for the release workflow (scripts/cut-release.sh): tag decision
 // inputs and changelog numbers. Written at the repo root on success only;
 // deliberately outside data/ so it is never committed. The top-level numbers

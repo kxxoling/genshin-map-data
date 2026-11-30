@@ -43,6 +43,13 @@ Tables that span every map live at the root of `data/`; their icons are in
   mapId, bounds, icon, activeIcon, inactiveIcon }`; `bounds` is in the
   coordinates of map `mapId` and is the window the official map opens when the
   region is picked, the icons are the official region switcher's
+- `items.json` — characters and weapons from the official "ascension materials"
+  picker: `{ avatars: [...], weapons: [...] }`, one item per line as `{ id, name,
+  attr, rarity, labels, icon }`; `labels` are the label ids of the item's
+  materials. `attr` is an avatar's element (1 火, 2 风, 3 岩, 4 草, 5 雷, 6 水,
+  7 冰) or a weapon's type (1 单手剑, 10 法器, 11 双手剑, 12 弓, 13 长柄武器),
+  numbered separately in each list. The official picker shows only an icon per
+  id; it files 松籁响起之时 and 山王长牙 - a sword and a bow - under 11.
 
 | Directory | Map |
 |---|---|
