@@ -14,7 +14,8 @@ map directory:
 - `labels.json` — label tree; a node may carry `aliasName` (search alias) and
   `attrDefs` (definitions for points' `attrs`)
 - `points.json` — all points, sorted by id, one record per line. Every record has
-  `id`, `labelId`, `x`, `y` and any of the fields below, each omitted when 0 or empty:
+  `id`, `labelId`, `x`, `y`, `ctime` (date the point was added, as reported by the
+  API in UTC+8) and any of the fields below, each omitted when 0 or empty:
   - `z`: underwater depth level, only set for `iconSign` 2 and 3
   - `iconSign`: official ground marker, 1 underground, 2 underwater, 3 flooded cave
   - `areaId`: region id
