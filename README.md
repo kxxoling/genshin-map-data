@@ -29,6 +29,10 @@ map directory:
   official map has no value. `entrances` lists the points that open the floor -
   what the official entrance guide highlights - and is omitted for floors
   without one.
+- `locations.json` — named places, as the official map labels them and offers
+  them as fly-to targets: a tree of `{ id, name, bounds, children }` in official
+  order, roots also carrying `areaId`; the name is drawn at the centre of
+  `bounds`, and picking a place flies the official map to `bounds`
 - `icons/` — marker icons and the map's own icon (64px webp)
 - `tiles/` — base-map tiles, full zoom pyramid (the bulk of the snapshot)
 
@@ -49,6 +53,12 @@ their own mount base. To add a map, give its id a `slug` in `MAPS` in
 All JSON is deterministic: a given set of data always serializes to the same
 bytes (coordinates rounded to 2 decimals, records sorted by id or kept in
 official order), and a file is rewritten only when those bytes change.
+
+Positions and rectangles - points' `x` and `y`, `entrance`, every `bounds` -
+are the API's game coordinates as-is: x grows eastward, y grows southward, and
+a rectangle is `[left, top, right, bottom]` (the API's `l_x`, `l_y`, `r_x`,
+`r_y`). A `bounds` rectangle is the viewport the official map flies to, not an
+extent: a region's rectangle can exclude most of its points.
 
 ## Releases
 
