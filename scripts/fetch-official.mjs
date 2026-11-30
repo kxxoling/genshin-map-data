@@ -356,6 +356,8 @@ async function snapshotMap(map, gameVersion) {
         labelId: p.label_id,
         x: round2(p.x_pos),
         y: round2(p.y_pos),
+        // The API reports creation time as a UTC+8 date-time; the date is what matters.
+        ctime: p.ctime.slice(0, 10),
       }
       if (p.z_level) out.z = p.z_level
       if (p.icon_sign) out.iconSign = p.icon_sign
