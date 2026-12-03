@@ -1,0 +1,58 @@
+[
+  {
+    "id": 125,
+    "name": "",
+    "groundName": "旧日之海",
+    "entrance": [-609.75, -255],
+    "floors": [
+      { "id": 157, "name": "安提库旧港·上层", "short": "", "entrances": [68717] },
+      { "id": 166, "name": "安提库旧港·下层", "short": "B2", "entrances": [68716] }
+    ]
+  },
+  {
+    "id": 126,
+    "name": "",
+    "groundName": "旧日之海",
+    "entrance": [62.5, 92.75],
+    "floors": [
+      { "id": 158, "name": "卡皮托利姆·谐律院", "short": "", "entrances": [68719, 68721, 68607] }
+    ]
+  },
+  {
+    "id": 127,
+    "name": "",
+    "groundName": "旧日之海",
+    "entrance": [399.25, -61.75],
+    "floors": [
+      { "id": 159, "name": "卡皮托利姆·旧宫", "short": "", "entrances": [68714, 68715] }
+    ]
+  },
+  {
+    "id": 128,
+    "name": "",
+    "groundName": "旧日之海",
+    "entrance": [420.75, -123],
+    "floors": [
+      { "id": 160, "name": "黄金宫殿·上层", "short": "", "entrances": [68728, 68614] },
+      { "id": 161, "name": "黄金宫殿·下层", "short": "B2", "entrances": [68722, 68613] }
+    ]
+  },
+  {
+    "id": 130,
+    "name": "",
+    "groundName": "旧日之海",
+    "entrance": [-796, 22],
+    "floors": [
+      { "id": 167, "name": "海柱之路", "short": "", "entrances": [68726, 68727] }
+    ]
+  },
+  {
+    "id": 131,
+    "name": "",
+    "groundName": "旧日之海",
+    "entrance": [-632, 77.5],
+    "floors": [
+      { "id": 168, "name": "切萨勒姆宫", "short": "", "entrances": [68718, 68720] }
+    ]
+  }
+]

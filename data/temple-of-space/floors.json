@@ -1,0 +1,82 @@
+[
+  {
+    "id": 200,
+    "name": "",
+    "groundName": "空之神殿",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 286, "name": "无想之间", "short": "", "entrances": [96381] }
+    ]
+  },
+  {
+    "id": 203,
+    "name": "",
+    "groundName": "空之神殿",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 294, "name": "无覆之间·三层", "short": "B3", "entrances": [96704, 97173] },
+      { "id": 293, "name": "无覆之间·二层", "short": "B2", "entrances": [96703] },
+      { "id": 292, "name": "无覆之间·一层", "short": "B1", "entrances": [96700, 96732, 96833] }
+    ]
+  },
+  {
+    "id": 202,
+    "name": "",
+    "groundName": "空之神殿",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 291, "name": "非有非无有之笼", "short": "L1", "entrances": [96383] },
+      { "id": 290, "name": "非有非无有之笼·偏观", "short": "L2", "entrances": [96382] }
+    ]
+  },
+  {
+    "id": 201,
+    "name": "",
+    "groundName": "空之神殿",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 288, "name": "正觉之间", "short": "L1", "entrances": [96696] },
+      { "id": 289, "name": "摹忆中枢", "short": "L2", "entrances": [96693, 96694, 96695] }
+    ]
+  },
+  {
+    "id": 199,
+    "name": "",
+    "groundName": "空之神殿",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 285, "name": "空之柱殿·后厅", "short": "B1", "entrances": [96702] },
+      { "id": 284, "name": "空之柱殿·前厅", "short": "B2", "entrances": [96380] }
+    ]
+  },
+  {
+    "id": 198,
+    "name": "",
+    "groundName": "空之神殿",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 283, "name": "沙上楼阁·倒影", "short": "", "entrances": [96379] }
+    ]
+  },
+  {
+    "id": 197,
+    "name": "",
+    "groundName": "空之神殿",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 282, "name": "大方广之间·图书馆四层", "short": "L3", "entrances": [96706] },
+      { "id": 281, "name": "大方广之间·图书馆三层", "short": "L2", "entrances": [96707] },
+      { "id": 280, "name": "大方广之间·图书馆二层", "short": "L1", "entrances": [96705] },
+      { "id": 279, "name": "大方广之间·图书馆一层", "short": "B1", "entrances": [96701] }
+    ]
+  },
+  {
+    "id": 204,
+    "name": "",
+    "groundName": "空之神殿",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 295, "name": "无明之间·一层", "short": "", "entrances": [96697, 96698] }
+    ]
+  }
+]

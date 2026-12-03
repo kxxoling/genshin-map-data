@@ -1,0 +1,13 @@
+[
+  {
+    "id": 164,
+    "name": "",
+    "groundName": "远古圣山",
+    "entrance": [84.02, -159],
+    "floors": [
+      { "id": 221, "name": "远古圣山的龙居地", "short": "", "entrances": [84556] },
+      { "id": 222, "name": "审议之庭", "short": "B2", "entrances": [84557] },
+      { "id": 223, "name": "圣山之心", "short": "B3", "entrances": [84121, 84460] }
+    ]
+  }
+]

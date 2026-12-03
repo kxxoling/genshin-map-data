@@ -1,0 +1,2008 @@
+[
+  {
+    "id": 248,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-3542.49, -7072],
+    "floors": [
+      { "id": 372, "name": "已遭废弃的列车站-B1", "short": "", "entrances": [106342, 106343] },
+      { "id": 373, "name": "已遭废弃的列车站-B2", "short": "B2", "entrances": [106353] }
+    ]
+  },
+  {
+    "id": 247,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4303.14, -7102.58],
+    "floors": [
+      { "id": 370, "name": "矿底的阴影浮流之地", "short": "", "entrances": [106201, 106200] }
+    ]
+  },
+  {
+    "id": 246,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4591.01, -7211.5],
+    "floors": [
+      { "id": 369, "name": "影中高塔之谷", "short": "", "entrances": [106190] }
+    ]
+  },
+  {
+    "id": 245,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 366, "name": "镜面外的弃墟", "short": "B1", "entrances": [106357] },
+      { "id": 367, "name": "镜面外的厅堂", "short": "B2", "entrances": [106356] },
+      { "id": 368, "name": "镜面外的廊道", "short": "B3", "entrances": [106355] }
+    ]
+  },
+  {
+    "id": 244,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4746.97, -8145],
+    "floors": [
+      { "id": 365, "name": "窃酿者的基地", "short": "", "entrances": [106334] }
+    ]
+  },
+  {
+    "id": 243,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-2737.98, -7106],
+    "floors": [
+      { "id": 364, "name": "古鳞者空窟-L2", "short": "L1", "entrances": [106354] },
+      { "id": 363, "name": "古鳞者空窟-L1", "short": "L2", "entrances": [106345] }
+    ]
+  },
+  {
+    "id": 242,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-3182.96, -6947],
+    "floors": [
+      { "id": 362, "name": "冰映之镜宫", "short": "", "entrances": [106213, 107300] }
+    ]
+  },
+  {
+    "id": 241,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-3891.79, -7356.28],
+    "floors": [
+      { "id": 361, "name": "贯穿山体的罅裂", "short": "", "entrances": [106340, 106341] }
+    ]
+  },
+  {
+    "id": 240,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 359, "name": "地下的支流", "short": "B1", "entrances": [106350] },
+      { "id": 360, "name": "支流隐匿处", "short": "B2", "entrances": [106351, 106352] }
+    ]
+  },
+  {
+    "id": 239,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 354, "name": "由厄难撑开的裂口", "short": "B1", "entrances": [106336] },
+      { "id": 356, "name": "晶树溶洞", "short": "B2", "entrances": [106348] },
+      { "id": 357, "name": "流向瀑布的河道", "short": "B3", "entrances": [106349, 106337] }
+    ]
+  },
+  {
+    "id": 238,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4483.51, -6565],
+    "floors": [
+      { "id": 353, "name": "私物堆砌的秘所", "short": "", "entrances": [106339] }
+    ]
+  },
+  {
+    "id": 237,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4371.97, -7700],
+    "floors": [
+      { "id": 352, "name": "矿洞深底", "short": "", "entrances": [106346] }
+    ]
+  },
+  {
+    "id": 236,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4777.59, -7683.24],
+    "floors": [
+      { "id": 351, "name": "克什尼克矿区", "short": "", "entrances": [106347] }
+    ]
+  },
+  {
+    "id": 235,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5212.49, -7618.75],
+    "floors": [
+      { "id": 349, "name": "新基捷城", "short": "", "entrances": [106335, 107299] },
+      { "id": 350, "name": "地底的列车站", "short": "B2", "entrances": [106220] }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 27, "name": "无郁夷摩隐匿之地", "short": "", "entrances": [32479] }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 28, "name": "蕈菌点亮的洞窟小径", "short": "", "entrances": [32480, 32481] }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 29, "name": "林中黯道", "short": "", "entrances": [32477, 32475, 32476, 32478] }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 30, "name": "须罗蕈的受困处", "short": "", "entrances": [32474, 32473] }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 31, "name": "须罗蕈的藏身地", "short": "", "entrances": [32472, 32471] }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 32, "name": "降诸魔山水封洞窟", "short": "", "entrances": [32470, 32469, 32468] }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 33, "name": "林中黯道", "short": "", "entrances": [32467] }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 34, "name": "降诸魔山·巨像之下", "short": "", "entrances": [32466, 32463] }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 35, "name": "迷失洞窟", "short": "", "entrances": [32462, 32461] }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 36, "name": "雨的尽头", "short": "", "entrances": [32458] }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-3458.49, 3803],
+    "floors": [
+      { "id": 37, "name": "旧窟暗道", "short": "", "entrances": [32465, 32464] },
+      { "id": 79, "name": "迪弗旧窟", "short": "B2", "entrances": [51905] }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 38, "name": "废墟之下的蜿蜒暗道", "short": "", "entrances": [32457, 32456, 32455, 32454] }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [32453] }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 39, "name": "通往觉树之堂的水道", "short": "", "entrances": [32459] }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [32506] }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [33010] }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "",
+    "groundName": "往昔的桓那兰那",
+    "entrance": [-4684.51, 2891.25],
+    "floors": [
+      { "id": 40, "name": "往昔的桓那兰那·沙中故里", "short": "", "entrances": [32503] },
+      { "id": 80, "name": "往昔的桓那兰那·失梦的国土", "short": "B2", "entrances": [51906] }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-3990.99, 3228.5],
+    "floors": [
+      { "id": 41, "name": "山中洞窟·一层", "short": "", "entrances": [32496, 32495, 32494] },
+      { "id": 107, "name": "山中洞窟·二层", "short": "B2", "entrances": [51907] },
+      { "id": 108, "name": "山中洞窟·三层", "short": "B3", "entrances": [32493, 32492] },
+      { "id": 109, "name": "山中洞窟·四层", "short": "B4", "entrances": [53017, 51908] }
+    ]
+  },
+  {
+    "id": 21,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 43, "name": "桓那兰那·南侧小径", "short": "", "entrances": [32489, 32487, 32488] }
+    ]
+  },
+  {
+    "id": 22,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 44, "name": "翠翎恐蕈的巢窟", "short": "", "entrances": [32507, 32900] }
+    ]
+  },
+  {
+    "id": 23,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 45, "name": "茸蕈窟·北面地下遗迹", "short": "", "entrances": [32485] }
+    ]
+  },
+  {
+    "id": 106,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 125, "name": "茸蕈窟·南面洞窟", "short": "", "entrances": [32484, 32483] }
+    ]
+  },
+  {
+    "id": 24,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [32482] }
+    ]
+  },
+  {
+    "id": 25,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [32898, 32899] }
+    ]
+  },
+  {
+    "id": 26,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 46, "name": "掣电树的篱阴", "short": "", "entrances": [32979, 32890] }
+    ]
+  },
+  {
+    "id": 27,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 47, "name": "幽静暗道", "short": "", "entrances": [32500, 32499] }
+    ]
+  },
+  {
+    "id": 28,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [33129] }
+    ]
+  },
+  {
+    "id": 29,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [33011] }
+    ]
+  },
+  {
+    "id": 30,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [33159] }
+    ]
+  },
+  {
+    "id": 32,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5875.75, 4614.5],
+    "floors": [
+      { "id": 86, "name": "秘仪圣殿·门厅", "short": "", "entrances": [36709] },
+      { "id": 87, "name": "秘仪圣殿·地下区域", "short": "B2", "entrances": [50023] },
+      { "id": 88, "name": "秘仪圣殿·地下深处", "short": "B3", "entrances": [50025, 50026] },
+      { "id": 89, "name": "秘仪圣殿·密室", "short": "B4", "entrances": [50024] }
+    ]
+  },
+  {
+    "id": 34,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-6280, 4666.5],
+    "floors": [
+      { "id": 49, "name": "赤王陵·主厅", "short": "", "entrances": [51957, 51956] },
+      { "id": 97, "name": "赤王陵·中层", "short": "B2", "entrances": [36710] },
+      { "id": 98, "name": "赤王陵·底层", "short": "B3", "entrances": [51959, 51955, 51958] }
+    ]
+  },
+  {
+    "id": 61,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-6024, 4650.5],
+    "floors": [
+      { "id": 60, "name": "赤王陵东部·权杖厅", "short": "", "entrances": [51961, 51960] },
+      { "id": 104, "name": "赤王陵东部·岩窟区域", "short": "B2", "entrances": [51963, 51962] }
+    ]
+  },
+  {
+    "id": 51,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-6529.99, 4887],
+    "floors": [
+      { "id": 57, "name": "赤王陵西南·岩窟区域", "short": "", "entrances": [36711, 52038] },
+      { "id": 100, "name": "赤王陵西南·中层通道", "short": "B2", "entrances": [52030, 52032] },
+      { "id": 101, "name": "赤王陵西南·下层遗迹", "short": "B3", "entrances": [52031] }
+    ]
+  },
+  {
+    "id": 31,
+    "name": "",
+    "groundName": "赤王陵",
+    "entrance": [-6530, 4576.5],
+    "floors": [
+      { "id": 48, "name": "赤王陵西北·岩窟上层", "short": "", "entrances": [36712, 36730] },
+      { "id": 102, "name": "赤王陵西北·岩窟中层", "short": "B2", "entrances": [52037, 52040, 52064] },
+      { "id": 103, "name": "赤王陵西北·岩窟下层", "short": "B3", "entrances": [52041, 52039, 52042] }
+    ]
+  },
+  {
+    "id": 35,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 74, "name": "赤王陵南部·地下遗迹", "short": "", "entrances": [36723, 36722] }
+    ]
+  },
+  {
+    "id": 36,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 75, "name": "赤王陵西南·地下遗迹", "short": "", "entrances": [36725, 36724] }
+    ]
+  },
+  {
+    "id": 37,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [36729] }
+    ]
+  },
+  {
+    "id": 38,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [36721] }
+    ]
+  },
+  {
+    "id": 39,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5241.49, 5447.5],
+    "floors": [
+      { "id": 91, "name": "落谷山内·洞窟上层", "short": "B2", "entrances": [50027] },
+      { "id": 51, "name": "落谷山内·洞窟下层", "short": "", "entrances": [36717, 48075, 48076, 36716, 36715, 36714] }
+    ]
+  },
+  {
+    "id": 40,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5536.5, 5413],
+    "floors": [
+      { "id": 52, "name": "图特摩斯的秘密据点", "short": "", "entrances": [36718, 36713] }
+    ]
+  },
+  {
+    "id": 41,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5006.5, 4730.5],
+    "floors": [
+      { "id": 1, "name": "舍身步道·遗迹上层", "short": "", "entrances": [36706, 36707, 36708] },
+      { "id": 2, "name": "舍身步道·遗迹下层", "short": "B2", "entrances": [50005, 50006, 49584] }
+    ]
+  },
+  {
+    "id": 42,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 12, "name": "活力之家·地下黯道", "short": "", "entrances": [36719, 39299] }
+    ]
+  },
+  {
+    "id": 44,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 54, "name": "桓西隧道", "short": "", "entrances": [33405] }
+    ]
+  },
+  {
+    "id": 45,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [33022] }
+    ]
+  },
+  {
+    "id": 46,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [32486] }
+    ]
+  },
+  {
+    "id": 47,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [36728] }
+    ]
+  },
+  {
+    "id": 48,
+    "name": "",
+    "groundName": "",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 0, "name": "", "short": "", "entrances": [36726] }
+    ]
+  },
+  {
+    "id": 50,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 56, "name": "无相之草·盘踞之地", "short": "", "entrances": [36720] }
+    ]
+  },
+  {
+    "id": 53,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 24, "name": "甘露池", "short": "", "entrances": [49995, 49996] }
+    ]
+  },
+  {
+    "id": 54,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 76, "name": "巨人洞", "short": "", "entrances": [43044, 43039, 43038] }
+    ]
+  },
+  {
+    "id": 55,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5120.5, 3134.5],
+    "floors": [
+      { "id": 95, "name": "沙虫隧道·上方通路", "short": "B4", "entrances": [43031] },
+      { "id": 13, "name": "沙虫隧道·上层", "short": "", "entrances": [51915, 43032, 43034, 43035, 43033] },
+      { "id": 14, "name": "沙虫隧道·中层", "short": "B2", "entrances": [49987, 49986, 49985] },
+      { "id": 15, "name": "沙虫隧道·下层", "short": "B3", "entrances": [49988, 49989] }
+    ]
+  },
+  {
+    "id": 56,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-6408.51, 3966],
+    "floors": [
+      { "id": 21, "name": "居尔城墟神殿·上层", "short": "", "entrances": [43026] },
+      { "id": 22, "name": "居尔城墟神殿·下层", "short": "B2", "entrances": [49994, 49993, 49998] }
+    ]
+  },
+  {
+    "id": 57,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 23, "name": "阿佩普的行宫花园", "short": "", "entrances": [43040, 43041] }
+    ]
+  },
+  {
+    "id": 58,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 16, "name": "绿洲隧道", "short": "", "entrances": [43042, 41836] }
+    ]
+  },
+  {
+    "id": 59,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 58, "name": "镇灵监牢", "short": "", "entrances": [43027, 43029, 43028] }
+    ]
+  },
+  {
+    "id": 60,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-6566.92, 2971],
+    "floors": [
+      { "id": 59, "name": "达马山遗迹·上层", "short": "", "entrances": [43036, 43030] },
+      { "id": 96, "name": "达马山遗迹·下层", "short": "B2", "entrances": [43037, 51916, 51917] }
+    ]
+  },
+  {
+    "id": 63,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5791.94, 3020],
+    "floors": [
+      { "id": 17, "name": "永恒绿洲", "short": "", "entrances": [51918] }
+    ]
+  },
+  {
+    "id": 64,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [3476, 4651],
+    "floors": [
+      { "id": 19, "name": "荒海遗迹·地下一层", "short": "", "entrances": [46253] },
+      { "id": 20, "name": "荒海遗迹·地下二层", "short": "B2", "entrances": [49990, 49992, 46251, 46250] }
+    ]
+  },
+  {
+    "id": 66,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 62, "name": "跋松顶地道", "short": "", "entrances": [46464, 46463] }
+    ]
+  },
+  {
+    "id": 67,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 77, "name": "铁穆洞", "short": "", "entrances": [46457, 46458] }
+    ]
+  },
+  {
+    "id": 68,
+    "name": "",
+    "groundName": "锋刃林泽",
+    "entrance": [-6824.76, 1428.75],
+    "floors": [
+      { "id": 26, "name": "锋刃隧道·上层", "short": "B2", "entrances": [46461] },
+      { "id": 25, "name": "锋刃隧道·下层", "short": "", "entrances": [49997, 46462, 46460] }
+    ]
+  },
+  {
+    "id": 69,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 63, "name": "「锋刃林泽」东侧地道", "short": "", "entrances": [46465] }
+    ]
+  },
+  {
+    "id": 70,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 348, "name": "铁甘洞", "short": "", "entrances": [46451, 46452, 46453] }
+    ]
+  },
+  {
+    "id": 117,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 147, "name": "万种母树", "short": "", "entrances": [47797] }
+    ]
+  },
+  {
+    "id": 71,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-7128.49, 1374],
+    "floors": [
+      { "id": 64, "name": "精石铜城·上层", "short": "", "entrances": [46459] },
+      { "id": 106, "name": "精石铜城·下层", "short": "B2", "entrances": [52852] }
+    ]
+  },
+  {
+    "id": 43,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 53, "name": "阻勒隘·地下洞窟", "short": "", "entrances": [46456, 46454, 46455] }
+    ]
+  },
+  {
+    "id": 72,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-7241.99, 1807.5],
+    "floors": [
+      { "id": 65, "name": "逾渊地墟·上层", "short": "", "entrances": [52477] },
+      { "id": 105, "name": "逾渊地墟·下层", "short": "B2", "entrances": [52476] }
+    ]
+  },
+  {
+    "id": 74,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 66, "name": "滩涂洞窟", "short": "", "entrances": [47930, 47931] }
+    ]
+  },
+  {
+    "id": 75,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 67, "name": "沉眠幽境", "short": "", "entrances": [47944, 47943, 47945] }
+    ]
+  },
+  {
+    "id": 76,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 68, "name": "祓行之路", "short": "", "entrances": [47947, 47948] }
+    ]
+  },
+  {
+    "id": 77,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 69, "name": "蛇骨矿洞", "short": "", "entrances": [47949, 47950, 47954, 47953, 47955, 47957, 47956] }
+    ]
+  },
+  {
+    "id": 78,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 70, "name": "水月洞天", "short": "", "entrances": [47958, 47959] }
+    ]
+  },
+  {
+    "id": 79,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 71, "name": "月渊之境", "short": "", "entrances": [47968] }
+    ]
+  },
+  {
+    "id": 80,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 72, "name": "无相之水·翻涌之地", "short": "", "entrances": [47964, 47963] }
+    ]
+  },
+  {
+    "id": 81,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [1998.49, 8313],
+    "floors": [
+      { "id": 7, "name": "鹤观遗迹·上层", "short": "", "entrances": [47969, 47970] },
+      { "id": 8, "name": "鹤观遗迹·下层", "short": "B2", "entrances": [49977, 49978] }
+    ]
+  },
+  {
+    "id": 82,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [3330.25, 5124],
+    "floors": [
+      { "id": 4, "name": "绀田地道·上层", "short": "", "entrances": [47971] },
+      { "id": 5, "name": "绀田地道·中层", "short": "B2", "entrances": [49970, 47972] },
+      { "id": 6, "name": "绀田地道·下层", "short": "B3", "entrances": [49971] }
+    ]
+  },
+  {
+    "id": 83,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 73, "name": "鞴南小径", "short": "", "entrances": [47960, 47961, 47962] }
+    ]
+  },
+  {
+    "id": 84,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [3010, 6737],
+    "floors": [
+      { "id": 9, "name": "清籁丸·上层", "short": "", "entrances": [47966] },
+      { "id": 10, "name": "清籁丸·中层", "short": "B2", "entrances": [49975] },
+      { "id": 11, "name": "清籁丸·下层", "short": "B3", "entrances": [49976, 47965, 47967] }
+    ]
+  },
+  {
+    "id": 90,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4815.5, -1040.5],
+    "floors": [
+      { "id": 78, "name": "万水之源·大枫丹湖", "short": "" }
+    ]
+  },
+  {
+    "id": 91,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5722, -1372.5],
+    "floors": [
+      { "id": 81, "name": "安眠处", "short": "", "entrances": [51903] },
+      { "id": 82, "name": "高塔尽头的回旋长廊", "short": "B2", "entrances": [51902] },
+      { "id": 83, "name": "跳出回旋长廊之后", "short": "B3", "entrances": [81675] }
+    ]
+  },
+  {
+    "id": 92,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5543, -240],
+    "floors": [
+      { "id": 84, "name": "厄里那斯内部·北区", "short": "", "entrances": [51892, 51891] },
+      { "id": 85, "name": "厄里那斯内部·南区", "short": "B2", "entrances": [51909, 62555] }
+    ]
+  },
+  {
+    "id": 97,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 3, "name": "遗忘之路", "short": "", "entrances": [51885, 51886] }
+    ]
+  },
+  {
+    "id": 98,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 90, "name": "沉船残骸", "short": "" }
+    ]
+  },
+  {
+    "id": 49,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 55, "name": "白淞镇", "short": "", "entrances": [51897] }
+    ]
+  },
+  {
+    "id": 99,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5204.5, -960.5],
+    "floors": [
+      { "id": 92, "name": "水下城墟·外围区域", "short": "", "entrances": [51911] },
+      { "id": 93, "name": "水下城墟·中心区域", "short": "B2", "entrances": [51912] },
+      { "id": 94, "name": "水下城墟·北部区域", "short": "B3", "entrances": [51913] }
+    ]
+  },
+  {
+    "id": 33,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 50, "name": "「铁甲熔火帝皇御座」", "short": "", "entrances": [51896] }
+    ]
+  },
+  {
+    "id": 107,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5402.02, -222],
+    "floors": [
+      { "id": 126, "name": "炽热的洞窟·上层", "short": "", "entrances": [53846] },
+      { "id": 127, "name": "炽热的洞窟·下层", "short": "B2", "entrances": [53845] }
+    ]
+  },
+  {
+    "id": 65,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 18, "name": "？？？", "short": "" }
+    ]
+  },
+  {
+    "id": 52,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 99, "name": "灰河", "short": "", "entrances": [51887, 51888] }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5380, -2125.75],
+    "floors": [
+      { "id": 122, "name": "梅洛彼得堡·接待处", "short": "B6", "entrances": [54600] },
+      { "id": 42, "name": "梅洛彼得堡·监舍区", "short": "", "entrances": [54583] },
+      { "id": 110, "name": "梅洛彼得堡·管理区", "short": "B2", "entrances": [54586, 88120] },
+      { "id": 111, "name": "梅洛彼得堡·生产区上层", "short": "B3", "entrances": [54585] },
+      { "id": 112, "name": "梅洛彼得堡·生产区下层", "short": "B4", "entrances": [54582] },
+      { "id": 113, "name": "梅洛彼得堡·废弃生产区", "short": "B5", "entrances": [54584] }
+    ]
+  },
+  {
+    "id": 62,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 61, "name": "「千年珍珠骏麟王庭」", "short": "", "entrances": [54590] }
+    ]
+  },
+  {
+    "id": 100,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 114, "name": "水下岩道", "short": "", "entrances": [54591] }
+    ]
+  },
+  {
+    "id": 101,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4464.5, -2074],
+    "floors": [
+      { "id": 115, "name": "废弃实验室·上方水域", "short": "", "entrances": [54592] },
+      { "id": 116, "name": "废弃实验室·遗址", "short": "B2", "entrances": [54587] },
+      { "id": 117, "name": "废弃实验室·遗址下层", "short": "B3", "entrances": [54588, 54589] }
+    ]
+  },
+  {
+    "id": 102,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5235.25, -2634],
+    "floors": [
+      { "id": 118, "name": "奎瑟尔的发条工坊·入口", "short": "", "entrances": [54594] },
+      { "id": 119, "name": "奎瑟尔的发条工坊·中层", "short": "B2", "entrances": [54595] },
+      { "id": 120, "name": "奎瑟尔的发条工坊·下层", "short": "B3", "entrances": [54597, 54596] }
+    ]
+  },
+  {
+    "id": 103,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 121, "name": "水下洞窟", "short": "", "entrances": [54599, 54598] }
+    ]
+  },
+  {
+    "id": 104,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 123, "name": "布拉维的藏书室", "short": "", "entrances": [54593] }
+    ]
+  },
+  {
+    "id": 105,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 124, "name": "水文数据中枢处理站", "short": "", "entrances": [54601, 54602] }
+    ]
+  },
+  {
+    "id": 113,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 142, "name": "幻人的襁褓", "short": "", "entrances": [56317] }
+    ]
+  },
+  {
+    "id": 108,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4056.94, -1488],
+    "floors": [
+      { "id": 128, "name": "伊黎耶岛·地下洞窟", "short": "", "entrances": [56293, 56294] },
+      { "id": 129, "name": "伊黎耶岛·地下水脉", "short": "B2", "entrances": [56295, 56303, 56305, 56304] },
+      { "id": 130, "name": "欧蒂克莱尔", "short": "B3", "entrances": [56292] }
+    ]
+  },
+  {
+    "id": 109,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4448.48, -732.75],
+    "floors": [
+      { "id": 131, "name": "荒野的洞窟", "short": "", "entrances": [56298] },
+      { "id": 132, "name": "荒野的洞窟", "short": "B2", "entrances": [56311] },
+      { "id": 133, "name": "记忆之象限", "short": "B3", "entrances": [56312, 56316] },
+      { "id": 134, "name": "诡谲的地下设施", "short": "B4", "entrances": [68097] }
+    ]
+  },
+  {
+    "id": 110,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4056.5, -489.5],
+    "floors": [
+      { "id": 135, "name": "荒野的洞窟", "short": "", "entrances": [56299, 56300] },
+      { "id": 136, "name": "愿望之象限", "short": "B2", "entrances": [56308] }
+    ]
+  },
+  {
+    "id": 111,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-3769.47, -1095.5],
+    "floors": [
+      { "id": 137, "name": "水与土之眼·上部", "short": "", "entrances": [56296] },
+      { "id": 138, "name": "水与土之眼·殿堂", "short": "B2", "entrances": [56306] },
+      { "id": 139, "name": "水与土的洞窟·外围渠道", "short": "B3", "entrances": [56297, 56307] }
+    ]
+  },
+  {
+    "id": 112,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4726.97, -128.5],
+    "floors": [
+      { "id": 140, "name": "荒野的洞窟", "short": "", "entrances": [56314] },
+      { "id": 141, "name": "灵魂之象限", "short": "B2", "entrances": [56310] }
+    ]
+  },
+  {
+    "id": 114,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4232.46, -4],
+    "floors": [
+      { "id": 143, "name": "荒野的洞窟", "short": "", "entrances": [56313] },
+      { "id": 144, "name": "人格之象限", "short": "B2", "entrances": [56309] }
+    ]
+  },
+  {
+    "id": 115,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 145, "name": "伊黎耶岛东侧水道", "short": "", "entrances": [56301, 56302] }
+    ]
+  },
+  {
+    "id": 116,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 146, "name": "隐蔽的研究室", "short": "", "entrances": [56315] }
+    ]
+  },
+  {
+    "id": 150,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 196, "name": "优兰尼娅湖水下", "short": "" }
+    ]
+  },
+  {
+    "id": 118,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 148, "name": "伏仙洞", "short": "", "entrances": [65590] }
+    ]
+  },
+  {
+    "id": 119,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 150, "name": "沉珑渊府", "short": "", "entrances": [65585] }
+    ]
+  },
+  {
+    "id": 120,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 151, "name": "锦落庭", "short": "", "entrances": [65588] }
+    ]
+  },
+  {
+    "id": 121,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 152, "name": "古老的山洞", "short": "", "entrances": [65586] }
+    ]
+  },
+  {
+    "id": 122,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-2946.96, 158.5],
+    "floors": [
+      { "id": 153, "name": "王山厅·正堂", "short": "", "entrances": [65587] },
+      { "id": 154, "name": "王山厅·秘阁", "short": "B2", "entrances": [65592, 65593] }
+    ]
+  },
+  {
+    "id": 123,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 155, "name": "黄琮墟 ", "short": "", "entrances": [65583, 65591, 65584, 67089] }
+    ]
+  },
+  {
+    "id": 124,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 156, "name": "灵枢庭", "short": "", "entrances": [65589] }
+    ]
+  },
+  {
+    "id": 129,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-4765.5, 1003.5],
+    "floors": [
+      { "id": 163, "name": "褪色古堡·上层", "short": "B2", "entrances": [68595, 69619] },
+      { "id": 164, "name": "褪色古堡·中层", "short": "B3", "entrances": [68594] },
+      { "id": 162, "name": "褪色古堡·底层", "short": "", "entrances": [68591] },
+      { "id": 165, "name": "褪色古堡·陈列馆", "short": "B4", "entrances": [68593] }
+    ]
+  },
+  {
+    "id": 133,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9716.98, 3749.5],
+    "floors": [
+      { "id": 173, "name": "烟山的山心", "short": "", "entrances": [73163, 73164, 72450] }
+    ]
+  },
+  {
+    "id": 134,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9313, 3642.5],
+    "floors": [
+      { "id": 174, "name": "众岩之里", "short": "", "entrances": [73183] }
+    ]
+  },
+  {
+    "id": 135,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9816.75, 4225],
+    "floors": [
+      { "id": 175, "name": "圣火竞技场·市集与神庙", "short": "" },
+      { "id": 176, "name": "圣火竞技场·战士休憩处", "short": "B2", "entrances": [73773, 73774, 73775] }
+    ]
+  },
+  {
+    "id": 136,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-8651.5, 4703.5],
+    "floors": [
+      { "id": 177, "name": "遗留庙宇的祭奠所", "short": "", "entrances": [73184] }
+    ]
+  },
+  {
+    "id": 137,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9221.5, 4095.5],
+    "floors": [
+      { "id": 178, "name": "踞石山之底", "short": "", "entrances": [73166] }
+    ]
+  },
+  {
+    "id": 138,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9705.5, 4592],
+    "floors": [
+      { "id": 179, "name": "灵壁的洞窟", "short": "", "entrances": [73165] }
+    ]
+  },
+  {
+    "id": 139,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-8632.75, 4215],
+    "floors": [
+      { "id": 180, "name": "古旧发掘处", "short": "", "entrances": [73182] }
+    ]
+  },
+  {
+    "id": 140,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9090, 4586],
+    "floors": [
+      { "id": 181, "name": "石山之中", "short": "", "entrances": [73170, 73171, 76535] }
+    ]
+  },
+  {
+    "id": 141,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9055, 4664.5],
+    "floors": [
+      { "id": 182, "name": "幻写画之地", "short": "", "entrances": [73172] }
+    ]
+  },
+  {
+    "id": 142,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-8394, 3599],
+    "floors": [
+      { "id": 183, "name": "「回声之子」聚居处", "short": "", "entrances": [73176, 73177] }
+    ]
+  },
+  {
+    "id": 143,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 184, "name": "浮土静界", "short": "L1", "entrances": [73169, 72447, 72449] }
+    ]
+  },
+  {
+    "id": 144,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9362, 5079.5],
+    "floors": [
+      { "id": 185, "name": "流炎地下河·上层", "short": "", "entrances": [73167] },
+      { "id": 186, "name": "流炎地下河·下层", "short": "B2", "entrances": [73331] }
+    ]
+  },
+  {
+    "id": 145,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-8403.25, 4509.75],
+    "floors": [
+      { "id": 187, "name": "开采研究所·通道", "short": "", "entrances": [73180] },
+      { "id": 188, "name": "开采研究所·实验区", "short": "B2", "entrances": [73332, 77098] }
+    ]
+  },
+  {
+    "id": 146,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9264.5, 3755.5],
+    "floors": [
+      { "id": 189, "name": "山脉的横裂", "short": "", "entrances": [73173, 73174] },
+      { "id": 190, "name": "漫水的古迹", "short": "B2", "entrances": [73168] }
+    ]
+  },
+  {
+    "id": 147,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-8813, 3799.5],
+    "floors": [
+      { "id": 191, "name": "圣途试炼遗迹·入口长廊", "short": "", "entrances": [73175] },
+      { "id": 192, "name": "圣途试炼遗迹·分道誓约之地", "short": "B2" }
+    ]
+  },
+  {
+    "id": 148,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-8676.5, 4152],
+    "floors": [
+      { "id": 193, "name": "火榴树根系·温热洞窟", "short": "", "entrances": [73178] },
+      { "id": 194, "name": "火榴树根系·地热的流涌", "short": "B2", "entrances": [73888] }
+    ]
+  },
+  {
+    "id": 149,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9055.49, 5013.5],
+    "floors": [
+      { "id": 195, "name": "漫野的洞窟", "short": "", "entrances": [77773] }
+    ]
+  },
+  {
+    "id": 151,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10475.51, 3908.5],
+    "floors": [
+      { "id": 197, "name": "谜土与夜魂的祭祀所", "short": "", "entrances": [80818] }
+    ]
+  },
+  {
+    "id": 152,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10092.49, 3559],
+    "floors": [
+      { "id": 198, "name": "受侵蚀的石室", "short": "", "entrances": [80843, 80844] }
+    ]
+  },
+  {
+    "id": 153,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10009.99, 3804],
+    "floors": [
+      { "id": 199, "name": "传说壁画的洞窟-1", "short": "", "entrances": [80814] },
+      { "id": 200, "name": "传说壁画的洞窟-2", "short": "B2", "entrances": [80815] },
+      { "id": 201, "name": "传说壁画的洞窟-3", "short": "B3", "entrances": [80813, 80816] }
+    ]
+  },
+  {
+    "id": 154,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 202, "name": "传说中的天蛇船", "short": "L1", "entrances": [80993] }
+    ]
+  },
+  {
+    "id": 155,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-11428.99, 1718],
+    "floors": [
+      { "id": 203, "name": "噩梦的温床", "short": "", "entrances": [80824] }
+    ]
+  },
+  {
+    "id": 156,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10777.24, 2485.25],
+    "floors": [
+      { "id": 205, "name": "统律之心·密道", "short": "B2", "entrances": [80833] },
+      { "id": 204, "name": "统律之心·内里", "short": "", "entrances": [80834, 80982] }
+    ]
+  },
+  {
+    "id": 157,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10466, 2705],
+    "floors": [
+      { "id": 206, "name": "漫流的古道", "short": "", "entrances": [80841, 80842, 80983] },
+      { "id": 207, "name": "淹埋的地下遗迹", "short": "B2", "entrances": [80826] },
+      { "id": 208, "name": "旧日古族的统御之所", "short": "B3", "entrances": [80827] },
+      { "id": 209, "name": "古遗迹步道", "short": "B4", "entrances": [80828, 80829] },
+      { "id": 210, "name": "统律机关的中心", "short": "B5", "entrances": [80830, 80831, 80832] }
+    ]
+  },
+  {
+    "id": 158,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-11075.5, 2444.75],
+    "floors": [
+      { "id": 211, "name": "烬火炽燃所其三·入口", "short": "", "entrances": [80820] },
+      { "id": 212, "name": "烬火炽燃所其三·窟道", "short": "B2", "entrances": [80837] },
+      { "id": 213, "name": "烬火炽燃所其三·古迹", "short": "B3", "entrances": [80821, 80838] }
+    ]
+  },
+  {
+    "id": 159,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10648.74, 2722.75],
+    "floors": [
+      { "id": 214, "name": "火鹦之塔·下层", "short": "", "entrances": [80825] }
+    ]
+  },
+  {
+    "id": 160,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-11012.75, 2742.5],
+    "floors": [
+      { "id": 215, "name": "烬火炽燃所其一·上层", "short": "", "entrances": [80845] },
+      { "id": 216, "name": "烬火炽燃所其一·下层", "short": "B2", "entrances": [80819, 80839] }
+    ]
+  },
+  {
+    "id": 161,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10801.65, 2086.25],
+    "floors": [
+      { "id": 217, "name": "烬火炽燃所其二·上层", "short": "", "entrances": [80823] },
+      { "id": 218, "name": "烬火炽燃所其二·下层", "short": "B2", "entrances": [80822, 80840] }
+    ]
+  },
+  {
+    "id": 162,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10709.48, 2462.5],
+    "floors": [
+      { "id": 219, "name": "暗流的峡谷", "short": "", "entrances": [80835, 80836, 80033] }
+    ]
+  },
+  {
+    "id": 163,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10368.49, 4186.25],
+    "floors": [
+      { "id": 220, "name": "隐世修行之处", "short": "", "entrances": [80817, 81381] }
+    ]
+  },
+  {
+    "id": 165,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-11191.57, 5311.04],
+    "floors": [
+      { "id": 226, "name": "「天火之冠」", "short": "L1", "entrances": [82568, 82567] }
+    ]
+  },
+  {
+    "id": 166,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10837.49, 5140],
+    "floors": [
+      { "id": 227, "name": "穿越山侧的甬道", "short": "", "entrances": [83917, 83916] }
+    ]
+  },
+  {
+    "id": 167,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10302.98, 5212],
+    "floors": [
+      { "id": 228, "name": "流火的实验地·浅层", "short": "", "entrances": [83827, 83828, 83914] },
+      { "id": 229, "name": "流火的实验地·深层", "short": "B2" }
+    ]
+  },
+  {
+    "id": 168,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10754.99, 4507],
+    "floors": [
+      { "id": 230, "name": "熔裂的罅隙", "short": "", "entrances": [83915, 82573] }
+    ]
+  },
+  {
+    "id": 169,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-14394.49, 2140.75],
+    "floors": [
+      { "id": 231, "name": "特诺奇兹托克·东部洞穴", "short": "", "entrances": [86969, 86970] }
+    ]
+  },
+  {
+    "id": 170,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-15489.02, 1613],
+    "floors": [
+      { "id": 232, "name": "特诺奇兹托克·西部洞穴", "short": "", "entrances": [86968] }
+    ]
+  },
+  {
+    "id": 171,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-15934.53, 759.5],
+    "floors": [
+      { "id": 233, "name": "特诺奇兹托克·北部洞穴", "short": "", "entrances": [86966, 86967] }
+    ]
+  },
+  {
+    "id": 172,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-14786, 971],
+    "floors": [
+      { "id": 234, "name": "刺梨岩内部洞穴", "short": "B2", "entrances": [86965] },
+      { "id": 235, "name": "刺梨岩内部洞穴·北区", "short": "B3", "entrances": [86971] },
+      { "id": 236, "name": "刺梨岩内部洞穴·西区", "short": "B4", "entrances": [86972, 87609] }
+    ]
+  },
+  {
+    "id": 173,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-11949.5, 198.5],
+    "floors": [
+      { "id": 239, "name": "银月之庭", "short": "", "entrances": [88878] }
+    ]
+  },
+  {
+    "id": 174,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-11812.5, 721],
+    "floors": [
+      { "id": 240, "name": "雷图礁·隧路", "short": "", "entrances": [88855, 88856] }
+    ]
+  },
+  {
+    "id": 175,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-11514.75, 203.75],
+    "floors": [
+      { "id": 241, "name": "遗誓者的圣所", "short": "", "entrances": [88857] }
+    ]
+  },
+  {
+    "id": 176,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-11199.5, 568.5],
+    "floors": [
+      { "id": 242, "name": "「蟹之主的宫殿·上层」", "short": "", "entrances": [88854] },
+      { "id": 243, "name": "「蟹之主的宫殿·下层」", "short": "B2", "entrances": [88870, 91769] }
+    ]
+  },
+  {
+    "id": 177,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10532.5, 605.5],
+    "floors": [
+      { "id": 244, "name": "苔原之隙", "short": "", "entrances": [88868, 88871, 88872] }
+    ]
+  },
+  {
+    "id": 178,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10432.5, 587],
+    "floors": [
+      { "id": 245, "name": "苔原之隙", "short": "", "entrances": [88869] }
+    ]
+  },
+  {
+    "id": 179,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10110.75, 345.5],
+    "floors": [
+      { "id": 246, "name": "隐蔽的实验室", "short": "", "entrances": [88860] }
+    ]
+  },
+  {
+    "id": 180,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10128.5, 140],
+    "floors": [
+      { "id": 247, "name": "风蚀小径", "short": "", "entrances": [88864, 88865] }
+    ]
+  },
+  {
+    "id": 181,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9901, 89.5],
+    "floors": [
+      { "id": 248, "name": "废弃的工坊", "short": "", "entrances": [88861] }
+    ]
+  },
+  {
+    "id": 182,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9606.5, 115],
+    "floors": [
+      { "id": 249, "name": "绝海之下", "short": "", "entrances": [88866] }
+    ]
+  },
+  {
+    "id": 183,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10090, -204.5],
+    "floors": [
+      { "id": 250, "name": "徒水岩窟", "short": "", "entrances": [88862, 88863] }
+    ]
+  },
+  {
+    "id": 184,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10245, -1147.25],
+    "floors": [
+      { "id": 251, "name": "盐蚀洞窟", "short": "", "entrances": [88858, 88859] }
+    ]
+  },
+  {
+    "id": 185,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10643.8, -970.22],
+    "floors": [
+      { "id": 252, "name": "月矩力试验设计局·顶层", "short": "L1", "entrances": [88880, 88171] },
+      { "id": 254, "name": "月矩力试验设计局·销毁车间", "short": "L2", "entrances": [88883] },
+      { "id": 255, "name": "月矩力试验设计局·南区", "short": "L3", "entrances": [88879] },
+      { "id": 256, "name": "月矩力试验设计局·中层", "short": "L4", "entrances": [88884] },
+      { "id": 257, "name": "月矩力试验设计局·下层", "short": "L5", "entrances": [88882] }
+    ]
+  },
+  {
+    "id": 186,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10947.5, -965.5],
+    "floors": [
+      { "id": 253, "name": "地下研究所", "short": "", "entrances": [88867] }
+    ]
+  },
+  {
+    "id": 187,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-11564, 372],
+    "floors": [
+      { "id": 259, "name": "近月的隙间", "short": "L1", "entrances": [88881] }
+    ]
+  },
+  {
+    "id": 188,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10235.25, -1037.75],
+    "floors": [
+      { "id": 260, "name": "训练场", "short": "", "entrances": [92427] }
+    ]
+  },
+  {
+    "id": 189,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 261, "name": "废弃避难所·检修区", "short": "B1", "entrances": [93811] },
+      { "id": 262, "name": "废弃避难所·研究区", "short": "B2", "entrances": [93817] },
+      { "id": 263, "name": "废弃避难所·监督办公室", "short": "B3", "entrances": [93816] }
+    ]
+  },
+  {
+    "id": 190,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10464.5, -3134.75],
+    "floors": [
+      { "id": 264, "name": "魔女的花园", "short": "", "entrances": [93804, 94500] }
+    ]
+  },
+  {
+    "id": 191,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10172.25, -3305],
+    "floors": [
+      { "id": 265, "name": "最后的藏宝地·入口", "short": "", "entrances": [93810] },
+      { "id": 266, "name": "最后的藏宝地·门厅", "short": "B2", "entrances": [93814] },
+      { "id": 267, "name": "最后的藏宝地·终点", "short": "B3", "entrances": [93815] }
+    ]
+  },
+  {
+    "id": 192,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10404.5, -3450.5],
+    "floors": [
+      { "id": 268, "name": "残辉岩窟", "short": "", "entrances": [93805, 93806] }
+    ]
+  },
+  {
+    "id": 193,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10566.99, -3470],
+    "floors": [
+      { "id": 269, "name": "神柱的根系", "short": "", "entrances": [93807] }
+    ]
+  },
+  {
+    "id": 194,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10561, -3734],
+    "floors": [
+      { "id": 270, "name": "英灵的享殿", "short": "", "entrances": [93808, 93809] }
+    ]
+  },
+  {
+    "id": 195,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-10624, -4049],
+    "floors": [
+      { "id": 271, "name": "苦壑之下", "short": "", "entrances": [93812] },
+      { "id": 272, "name": "苦厄之路", "short": "B2", "entrances": [93818] },
+      { "id": 273, "name": "靡穷深壑", "short": "B3", "entrances": [93813] }
+    ]
+  },
+  {
+    "id": 196,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-297.5, -1273.5],
+    "floors": [
+      { "id": 276, "name": "西风骑士团遗迹·地下一层", "short": "", "entrances": [96364] },
+      { "id": 277, "name": "西风骑士团遗迹·地下二层", "short": "B2", "entrances": [96362, 96363] },
+      { "id": 278, "name": "西风骑士团遗迹·地下三层", "short": "B3", "entrances": [96361] }
+    ]
+  },
+  {
+    "id": 205,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [0, 0],
+    "floors": [
+      { "id": 297, "name": "杜南纳前进站·上层", "short": "B1", "entrances": [99278] },
+      { "id": 296, "name": "杜南纳前进站·下层", "short": "B2", "entrances": [99280, 99279] }
+    ]
+  },
+  {
+    "id": 218,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5642.04, -1221],
+    "floors": [
+      { "id": 317, "name": "阿兰·吉约丹的安眠处", "short": "", "entrances": [100355] }
+    ]
+  },
+  {
+    "id": 217,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-5306, -402.5],
+    "floors": [
+      { "id": 316, "name": "隐居处", "short": "", "entrances": [100356] }
+    ]
+  },
+  {
+    "id": 219,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9165, -5260],
+    "floors": [
+      { "id": 318, "name": "古老废弃车站", "short": "", "entrances": [101995, 105009, 105010] }
+    ]
+  },
+  {
+    "id": 220,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-8891.5, -5546],
+    "floors": [
+      { "id": 319, "name": "巡猎者屋下的工坊", "short": "", "entrances": [101996, 101997] }
+    ]
+  },
+  {
+    "id": 221,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9678, -6429],
+    "floors": [
+      { "id": 320, "name": "空洞之梦的破壳处", "short": "", "entrances": [101998] }
+    ]
+  },
+  {
+    "id": 222,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9296, -6352],
+    "floors": [
+      { "id": 321, "name": "祷告的大礼堂", "short": "", "entrances": [102002] },
+      { "id": 322, "name": "通往隐秘之处的道路", "short": "B2", "entrances": [102029] }
+    ]
+  },
+  {
+    "id": 223,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9339.5, -6504],
+    "floors": [
+      { "id": 323, "name": "欧维家地窖", "short": "", "entrances": [102003, 102004] }
+    ]
+  },
+  {
+    "id": 224,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-9187, -6759],
+    "floors": [
+      { "id": 324, "name": "融雪引流道出入口", "short": "", "entrances": [102027, 102005] },
+      { "id": 325, "name": "融雪引流道上层", "short": "B2", "entrances": [102001] },
+      { "id": 326, "name": "融雪引流道下层", "short": "B3", "entrances": [102028] }
+    ]
+  },
+  {
+    "id": 225,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-8873.5, -6883.25],
+    "floors": [
+      { "id": 327, "name": "坍塌的隧道", "short": "", "entrances": [101999, 102000] }
+    ]
+  },
+  {
+    "id": 226,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-8912.5, -6318],
+    "floors": [
+      { "id": 328, "name": "列车墓地", "short": "", "entrances": [102006, 102007] }
+    ]
+  },
+  {
+    "id": 227,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-7534.5, -7757.5],
+    "floors": [
+      { "id": 329, "name": "帮派占据的洞窟", "short": "", "entrances": [102010] }
+    ]
+  },
+  {
+    "id": 228,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-7982.5, -7136],
+    "floors": [
+      { "id": 330, "name": "永恒生命的宿梦处", "short": "", "entrances": [102011] }
+    ]
+  },
+  {
+    "id": 229,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-7603.5, -7033.5],
+    "floors": [
+      { "id": 331, "name": "列车总站站台层", "short": "", "entrances": [102012, 102013, 102030, 102031, 102032] },
+      { "id": 332, "name": "列车总站出站层", "short": "B2", "entrances": [102014, 102015, 102016, 102017, 102018, 102019] }
+    ]
+  },
+  {
+    "id": 230,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-7408, -7269.5],
+    "floors": [
+      { "id": 333, "name": "巨大炬火的环形道", "short": "", "entrances": [102021] },
+      { "id": 334, "name": "巨大炬火的炉心", "short": "B2", "entrances": [102020, 102033] }
+    ]
+  },
+  {
+    "id": 231,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-7348.5, -6408],
+    "floors": [
+      { "id": 335, "name": "臻冰之山的洞窟", "short": "", "entrances": [102008, 105011] },
+      { "id": 336, "name": "臻冰之山的深处", "short": "B2", "entrances": [102026] }
+    ]
+  },
+  {
+    "id": 232,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-7264, -5773],
+    "floors": [
+      { "id": 337, "name": "潮汐奏音的洞窟", "short": "", "entrances": [102009] }
+    ]
+  },
+  {
+    "id": 233,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-6878, -5859],
+    "floors": [
+      { "id": 342, "name": "云上的宫殿", "short": "L1", "entrances": [104768, 100684] },
+      { "id": 341, "name": "山中之馆的三楼", "short": "L2", "entrances": [102037, 102024] },
+      { "id": 340, "name": "山中之馆的天顶", "short": "L3", "entrances": [102040] },
+      { "id": 339, "name": "山中之馆的二楼", "short": "L4", "entrances": [102025, 102038, 102039, 105550] },
+      { "id": 338, "name": "山中之馆的前厅", "short": "L5", "entrances": [102023] }
+    ]
+  },
+  {
+    "id": 234,
+    "name": "",
+    "groundName": "提瓦特",
+    "entrance": [-6258, -8182],
+    "floors": [
+      { "id": 347, "name": "曾为无忧的庭院", "short": "L1", "entrances": [100691] },
+      { "id": 346, "name": "叩响隐秘门扉之所", "short": "L2", "entrances": [102036] },
+      { "id": 345, "name": "回旋的高塔", "short": "L3", "entrances": [102035] },
+      { "id": 344, "name": "半空的廊道", "short": "L4", "entrances": [102034] },
+      { "id": 343, "name": "昔日皇帝行宫的厅堂", "short": "L5", "entrances": [102022] }
+    ]
+  }
+]

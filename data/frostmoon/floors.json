@@ -1,0 +1,107 @@
+[
+  {
+    "id": 215,
+    "name": "",
+    "groundName": "霜月",
+    "entrance": [5039.77, 89.75],
+    "floors": [
+      { "id": 313, "name": "玛歌的温室·入口", "short": "", "entrances": [99408] },
+      { "id": 314, "name": "玛歌的温室·培养区", "short": "B2", "entrances": [99417, 99424] }
+    ]
+  },
+  {
+    "id": 214,
+    "name": "",
+    "groundName": "霜月",
+    "entrance": [4886, -94.5],
+    "floors": [
+      { "id": 312, "name": "天攀艏", "short": "B4", "entrances": [99413, 99414] },
+      { "id": 311, "name": "乌吉恩圈·动力中心", "short": "B3", "entrances": [99425, 99426] },
+      { "id": 310, "name": "乌吉恩圈·动力中心", "short": "B2", "entrances": [99418] },
+      { "id": 309, "name": "乌吉恩圈·动力引擎", "short": "", "entrances": [99419] }
+    ]
+  },
+  {
+    "id": 213,
+    "name": "",
+    "groundName": "霜月",
+    "entrance": [4210.5, 110.5],
+    "floors": [
+      { "id": 307, "name": "古月风暴研究所·上层", "short": "", "entrances": [99407] },
+      { "id": 308, "name": "古月风暴研究所·下层", "short": "B2", "entrances": [99422, 99423] }
+    ]
+  },
+  {
+    "id": 212,
+    "name": "",
+    "groundName": "霜月",
+    "entrance": [5500.78, 477.25],
+    "floors": [
+      { "id": 306, "name": "地下能源发生站", "short": "", "entrances": [99420] }
+    ]
+  },
+  {
+    "id": 211,
+    "name": "",
+    "groundName": "霜月",
+    "entrance": [4771.14, -186.07],
+    "floors": [
+      { "id": 305, "name": "卡菈格警备场", "short": "", "entrances": [99411] }
+    ]
+  },
+  {
+    "id": 210,
+    "name": "",
+    "groundName": "霜月",
+    "entrance": [4799.23, -54.75],
+    "floors": [
+      { "id": 304, "name": "乌吉恩圈·地下洞穴", "short": "", "entrances": [99409, 99410, 99412, 100284] }
+    ]
+  },
+  {
+    "id": 209,
+    "name": "",
+    "groundName": "霜月",
+    "entrance": [4788, 83.5],
+    "floors": [
+      { "id": 303, "name": "水源浮岛", "short": "L1", "entrances": [99300, 100248] }
+    ]
+  },
+  {
+    "id": 208,
+    "name": "",
+    "groundName": "霜月",
+    "entrance": [4000.48, -740],
+    "floors": [
+      { "id": 302, "name": "黑体物质笼发生站", "short": "", "entrances": [99405] }
+    ]
+  },
+  {
+    "id": 207,
+    "name": "",
+    "groundName": "霜月",
+    "entrance": [4873.88, -272],
+    "floors": [
+      { "id": 301, "name": "星空生物捕捉站", "short": "L1", "entrances": [99325] }
+    ]
+  },
+  {
+    "id": 206,
+    "name": "",
+    "groundName": "霜月",
+    "entrance": [-69.98, -14],
+    "floors": [
+      { "id": 299, "name": "月心深坑", "short": "", "entrances": [99406] },
+      { "id": 300, "name": "暗面基地·运输层", "short": "B2", "entrances": [99421] }
+    ]
+  },
+  {
+    "id": 216,
+    "name": "",
+    "groundName": "霜月",
+    "entrance": [6227.76, -139.25],
+    "floors": [
+      { "id": 315, "name": "努尔寂石阵列", "short": "", "entrances": [99415] }
+    ]
+  }
+]
