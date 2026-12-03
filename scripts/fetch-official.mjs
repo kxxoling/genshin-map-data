@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 // Snapshot pipeline for the official Genshin Impact web map.
 // Pulls the public anonymous API used by act.mihoyo.com's interactive map
-// (v3 map/info + v2 label/tree + v3 map/point/list) and mirrors label icons
-// and base-map tiles into data/<map>/ (listed in data/maps.json), so the
-// consumer app has zero runtime dependency on miHoYo CDNs.
+// and mirrors its data into data/ (layout in the README), so the consumer app
+// has zero runtime dependency on miHoYo CDNs.
 //
 // Failure policy: fail fast and loud. A run with failed downloads must not
 // update meta.json, or the holes would go unnoticed until the next run.
@@ -32,14 +31,29 @@ const MAPS = [
 // Sanity floors: never overwrite a healthy snapshot with a suspicious pull.
 const MIN_POINTS_RATIO = 0.9
 
-// Tile downloads are latency-bound (about a second per tile from a CI
-// runner), so throughput comes from parallel requests. TILE_CONCURRENCY
-// overrides the default for one run without touching the code.
-const envConcurrency = process.env.TILE_CONCURRENCY?.trim() || ''
-if (envConcurrency && !/^[1-9]\d*$/.test(envConcurrency)) {
-  fail(`TILE_CONCURRENCY must be a positive integer, got: ${envConcurrency}`)
+// Integer from the environment, or the default when unset or empty.
+function envInt(name, fallback, min) {
+  const value = process.env[name]?.trim() || ''
+  if (value && (!/^\d+$/.test(value) || Number(value) < min)) {
+    fail(`${name} must be an integer >= ${min}, got: ${value}`)
+  }
+  return value ? Number(value) : fallback
 }
-const TILE_CONCURRENCY = Number(envConcurrency) || 12
+
+// Tile downloads are latency-bound (about a second per tile from a CI
+// runner), so throughput comes from parallel requests. The concurrency
+// variables override their defaults for one run without touching the code.
+const TILE_CONCURRENCY = envInt('TILE_CONCURRENCY', 12, 1)
+
+// Point details (v1 map/point/info) cost one slow request each (about 1.4s),
+// so a run fetches a bounded slice per map: points without a record yet
+// (newest first, at most POINT_DETAIL_BUDGET), then points created recently
+// (edits cluster after creation) and a rotating share of the rest. A failed
+// request leaves the point for the next run instead of failing the snapshot.
+const DETAIL_CONCURRENCY = envInt('DETAIL_CONCURRENCY', 12, 1)
+const DETAIL_BUDGET = envInt('POINT_DETAIL_BUDGET', 15000, 0)
+const DETAIL_RECENT_DAYS = 60
+const DETAIL_SLICES = 26
 
 const API = 'https://waf-api-takumi.mihoyo.com/common/map_user/ys_obc'
 const HEADERS = {
@@ -84,9 +98,9 @@ async function fetchWithRetry(url, tries = 3, timeoutMs = 30_000) {
   throw lastErr
 }
 
-async function getJson(path, mapId) {
+async function getJson(path, mapId, extra = '') {
   const json = await (
-    await fetchWithRetry(`${API}/${path}?map_id=${mapId}&app_sn=ys_obc&lang=zh-cn`)
+    await fetchWithRetry(`${API}/${path}?map_id=${mapId}&app_sn=ys_obc&lang=zh-cn${extra}`)
   ).json()
   if (json.retcode !== 0) throw new Error(`${path} retcode=${json.retcode} ${json.message}`)
   return json.data
@@ -141,13 +155,18 @@ function writeIfChanged(path, content) {
   return true
 }
 
+// Every coordinate is rounded to 2 decimals. That keeps output canonical -
+// equal data always serializes to equal bytes - whatever float noise the API
+// sends.
+const round2 = (n) => Math.round(Number(n) * 100) / 100
+
 // --- Probes --------------------------------------------------------------------
-// Every run probes the game version and, for each map, map/info plus the
-// label tree and point list, then refreshes the data. Refreshes are cheap by
-// design - icons are reused when their URL-derived file exists and tiles are
-// skipped entirely unless map_version changed - and every artifact (including
-// meta.json and its fetchedAt) is only written when its content actually
-// changed, so a no-change run leaves the repo byte-identical.
+// Every run probes the game version and every endpoint behind the README's
+// layout, then refreshes the data. Refreshes are cheap by design - icons are
+// reused when their URL-derived file exists, tiles are skipped entirely unless
+// map_version changed, point details come in a bounded slice - and every
+// artifact (including meta.json and its fetchedAt) is only written when its
+// content actually changed, so a no-change run leaves the repo byte-identical.
 // GAME_VERSION overrides the probed game version for when the launcher API
 // lags behind the live version; an empty string counts as unset
 // (workflow_dispatch passes '' for omitted inputs).
@@ -203,9 +222,13 @@ async function snapshotMap(map, gameVersion) {
 
   const tree = (await getJson('v2/map/label/tree', map.id)).tree
   const points = (await getJson('v3/map/point/list', map.id)).point_list
+  const groups = (await getJson('v2/map/point_group', map.id))?.list
+  const locations = (await getJson('v1/map/map_anchor/list', map.id))?.list
 
   // --- Sanity checks ------------------------------------------------------------
   if (!tree?.length) fail(`[${map.slug}] label/tree returned an empty tree - aborting`)
+  if (!Array.isArray(groups)) fail(`[${map.slug}] point_group returned no list - aborting`)
+  if (!Array.isArray(locations)) fail(`[${map.slug}] map_anchor/list returned no list - API shape changed?`)
   const minPoints = map.minPoints ?? 1
   if (points.length < minPoints) {
     fail(`[${map.slug}] point/list returned only ${points.length} points (< ${minPoints}) - aborting`)
@@ -223,13 +246,6 @@ async function snapshotMap(map, gameVersion) {
   mkdirSync(dir, { recursive: true })
 
   // --- Icon snapshot ------------------------------------------------------------
-  // Download every label icon locally (the act-upload host has no CORS, so
-  // browsers cannot fetch it directly). Snapshotting also pins versions: the
-  // consumer app ends up with zero runtime image dependencies. Concurrency is
-  // limited to stay polite to the CDN.
-  const ICON_DIR = resolve(dir, 'icons')
-  mkdirSync(ICON_DIR, { recursive: true })
-
   function collectIcons(nodes, out = []) {
     for (const n of nodes) {
       if (n.icon) out.push(n.icon)
@@ -238,70 +254,13 @@ async function snapshotMap(map, gameVersion) {
     return out
   }
 
-  function iconFilename(url) {
-    return `${new URL(url).pathname.replaceAll('/', '_').slice(-60)}.webp`
-  }
-
   // The map's own icon (the official switcher uses it) goes through the same
   // pipeline; maps.json points at it.
   const iconUrls = [...new Set([...collectIcons(tree), ...(info.icon ? [info.icon] : [])])]
-  // Filenames derive from the URL tail; surface the (theoretical) collision
-  // instead of silently overwriting one icon with another.
-  const fileOwner = new Map()
-  for (const url of iconUrls) {
-    const file = iconFilename(url)
-    if (fileOwner.has(file) && fileOwner.get(file) !== url) {
-      fail(`[${map.slug}] icon filename collision on ${file} - aborting`)
-    }
-    fileOwner.set(file, url)
-  }
-
-  const localByIcon = new Map()
-  let iconDone = 0
-  let iconsDownloaded = 0
-  let iconsCopied = 0
-  const iconQueue = [...iconUrls]
-  async function iconWorker() {
-    for (;;) {
-      const url = iconQueue.shift()
-      if (!url) return
-      // Snapshot filenames derive from the URL and committed files were
-      // webp-validated on write - reuse an existing file instead of
-      // re-downloading it (same-version refreshes cost zero image requests).
-      const file = iconFilename(url)
-      const localPath = resolve(ICON_DIR, file)
-      if (!existsSync(localPath) && iconSources.has(file)) {
-        copyFileSync(iconSources.get(file), localPath)
-        iconsCopied++
-      }
-      if (!existsSync(localPath)) {
-        // OSS image processing params: 64px webp (originals can be hundreds of KB).
-        // searchParams.set() keeps the URL valid even if it already carries a query.
-        const u = new URL(url)
-        u.searchParams.set('x-oss-process', 'image/resize,w_64/quality,Q_90/format,webp')
-        const buf = await getBuffer(u)
-        if (!isWebp(buf)) fail(`[${map.slug}] icon response is not webp: ${url}`)
-        writeFileSync(localPath, buf)
-        iconsDownloaded++
-      }
-      iconSources.set(file, localPath)
-      localByIcon.set(url, `icons/${file}`)
-      iconDone++
-      markProgress()
-      if (iconsDownloaded > 0 && iconDone % 100 === 0) {
-        console.log(`[${map.slug}] icons: ${iconDone}/${iconUrls.length}`)
-      }
-    }
-  }
-  try {
-    await Promise.all(Array.from({ length: 6 }, iconWorker))
-  } catch (e) {
-    // No remote-URL fallback here on purpose: the host has no CORS, so a remote
-    // reference would be broken in the browser anyway. Fail and retry next run.
-    fail(`[${map.slug}] icon download failed after retries: ${e.message} - aborting`)
-  }
-  console.log(
-    `[${map.slug}] icons: ${localByIcon.size}/${iconUrls.length} present (${iconsDownloaded} downloaded, ${iconsCopied} copied)`,
+  const { localByIcon, iconsDownloaded, iconsCopied } = await snapshotIcons(
+    map.slug,
+    resolve(dir, 'icons'),
+    iconUrls,
   )
 
   // --- Tile snapshot ------------------------------------------------------------
@@ -413,8 +372,10 @@ async function snapshotMap(map, gameVersion) {
       const out = {
         id: p.id,
         labelId: p.label_id,
-        x: Math.round(p.x_pos * 100) / 100,
-        y: Math.round(p.y_pos * 100) / 100,
+        x: round2(p.x_pos),
+        y: round2(p.y_pos),
+        // The API reports creation time as a UTC+8 date-time; the date is what matters.
+        ctime: p.ctime.slice(0, 10),
       }
       if (p.z_level) out.z = p.z_level
       if (p.icon_sign) out.iconSign = p.icon_sign
@@ -430,6 +391,113 @@ async function snapshotMap(map, gameVersion) {
   const pointsChanged = writeIfChanged(
     pointsPath,
     `[\n${slimPoints.map((p) => JSON.stringify(p)).join(',\n')}\n]\n`,
+  )
+
+  // Layered zones: what points' groupId/floorId refer to. Zone and floor order
+  // are the API's - the official UI numbers floors by array index. One floor
+  // per line, like points. `entrances` are the points that open the floor, as
+  // the official entrance guide lists them.
+  const floorLine = (f) => {
+    const entrances = f.entrance_ids?.length ? `, "entrances": [${f.entrance_ids.join(', ')}]` : ''
+    return `      { "id": ${f.id}, "name": ${JSON.stringify(f.floor_name)}, "short": ${JSON.stringify(f.floor_name_short)}${entrances} }`
+  }
+  const groupJson = (g) =>
+    [
+      '  {',
+      `    "id": ${g.id},`,
+      `    "name": ${JSON.stringify(g.name)},`,
+      `    "groundName": ${JSON.stringify(g.g_floor_name)},`,
+      `    "entrance": [${round2(g.underground_entrance_x_pos)}, ${round2(g.underground_entrance_y_pos)}],`,
+      '    "floors": [',
+      (g.floors ?? []).map(floorLine).join(',\n'),
+      '    ]',
+      '  }',
+    ].join('\n')
+  const floorsChanged = writeIfChanged(
+    resolve(dir, 'floors.json'),
+    groups.length ? `[\n${groups.map(groupJson).join(',\n')}\n]\n` : '[]\n',
+  )
+
+  // Named places: the official map draws them as labels and offers them as
+  // fly-to targets. API order again; ids come back as strings.
+  function slimLocation(n) {
+    const out = { id: Number(n.id), name: n.name, bounds: [n.l_x, n.l_y, n.r_x, n.r_y].map(round2) }
+    if (n.area_id) out.areaId = n.area_id
+    if (n.children?.length) out.children = n.children.map(slimLocation)
+    return out
+  }
+  const locationsChanged = writeIfChanged(
+    resolve(dir, 'locations.json'),
+    `${JSON.stringify(locations.map(slimLocation), null, 2)}\n`,
+  )
+
+  // Point details: one record per fetched point, empty when the point has
+  // none, so "has a record" is exactly "was fetched". Records of points that
+  // disappeared upstream are dropped.
+  const detailsPath = resolve(dir, 'details.json')
+  const details = new Map(
+    (existsSync(detailsPath) ? JSON.parse(readFileSync(detailsPath, 'utf8')) : []).map((d) => [
+      d.pointId,
+      d,
+    ]),
+  )
+  const liveIds = new Set(slimPoints.map((p) => p.id))
+  for (const id of details.keys()) {
+    if (!liveIds.has(id)) details.delete(id)
+  }
+  // Newest first, so a backlog fills in from the freshest content.
+  const unfetched = slimPoints.filter((p) => !details.has(p.id)).reverse()
+  const detailsDeferred = Math.max(0, unfetched.length - DETAIL_BUDGET)
+  // No refreshes while a backlog is left: the unfetched points already cover
+  // the recent ones.
+  const week = Math.floor(Date.now() / (7 * 86_400_000))
+  const refresh = detailsDeferred
+    ? []
+    : slimPoints.filter((p) => {
+        if (!details.has(p.id)) return false
+        const ageDays = (Date.now() - Date.parse(`${p.ctime}T00:00:00+08:00`)) / 86_400_000
+        return ageDays <= DETAIL_RECENT_DAYS || p.id % DETAIL_SLICES === week % DETAIL_SLICES
+      })
+  const detailQueue = [...unfetched.slice(0, DETAIL_BUDGET), ...refresh]
+  let detailsFetched = 0
+  let detailsFailed = 0
+  async function detailWorker() {
+    for (;;) {
+      const p = detailQueue.shift()
+      if (!p) return
+      try {
+        const info = (await getJson('v1/map/point/info', map.id, `&point_id=${p.id}`))?.info
+        if (!info) throw new Error('no info')
+        const out = { pointId: p.id }
+        if (info.content) out.content = info.content
+        if (info.img) out.img = info.img
+        const videoUrl = info.video?.detail?.urls?.[0]?.url
+        if (videoUrl || info.video?.cover_url || info.video?.duration) {
+          out.video = {
+            url: videoUrl,
+            ...(info.video.cover_url ? { cover: info.video.cover_url } : {}),
+            ...(info.video.duration ? { duration: info.video.duration } : {}),
+          }
+        }
+        if (info.url_list?.length) out.links = info.url_list.map(({ text, url }) => ({ text, url }))
+        details.set(p.id, out)
+        detailsFetched++
+      } catch {
+        detailsFailed++
+      }
+      markProgress()
+    }
+  }
+  await Promise.all(Array.from({ length: DETAIL_CONCURRENCY }, detailWorker))
+  const detailLines = [...details.values()]
+    .sort((a, b) => a.pointId - b.pointId)
+    .map((d) => JSON.stringify(d))
+  const detailsChanged = writeIfChanged(
+    detailsPath,
+    detailLines.length ? `[\n${detailLines.join(',\n')}\n]\n` : '[]\n',
+  )
+  console.log(
+    `[${map.slug}] details: ${detailsFetched} fetched, ${detailsFailed} failed, ${detailsDeferred} deferred to the next run (${details.size} records)`,
   )
 
   // Meta is written last and only when something actually changed, with
@@ -459,7 +527,14 @@ async function snapshotMap(map, gameVersion) {
   }
   const metaChanged = JSON.stringify(stripTimestamp(meta)) !== JSON.stringify(stripTimestamp(prevMeta))
   const dataChanged =
-    iconsDownloaded > 0 || iconsCopied > 0 || tileWritten > 0 || labelsChanged || pointsChanged
+    iconsDownloaded > 0 ||
+    iconsCopied > 0 ||
+    tileWritten > 0 ||
+    labelsChanged ||
+    pointsChanged ||
+    floorsChanged ||
+    locationsChanged ||
+    detailsChanged
   if (dataChanged || metaChanged) {
     writeFileSync(metaPath, `${JSON.stringify(meta, null, 2)}\n`)
   } else {
@@ -482,6 +557,91 @@ async function snapshotMap(map, gameVersion) {
     tilesKept: tileKept,
     tilesFailed: tileFailed,
     icons: localByIcon.size,
+    detailsFetched,
+    detailsFailed,
+    detailsDeferred,
+  }
+}
+
+function iconFilename(url) {
+  return `${new URL(url).pathname.replaceAll('/', '_').slice(-60)}.webp`
+}
+
+// Snapshot every icon URL into iconDir (always named "icons") as 64px webp;
+// returns url -> path relative to iconDir's parent. Icons are mirrored because
+// their host has no CORS and because pinning them leaves the consumer app with
+// zero runtime image dependencies. Concurrency is limited to stay polite to the
+// CDN.
+async function snapshotIcons(slug, iconDir, iconUrls) {
+  mkdirSync(iconDir, { recursive: true })
+  // Filenames derive from the URL tail; surface the (theoretical) collision
+  // instead of silently overwriting one icon with another.
+  const fileOwner = new Map()
+  for (const url of iconUrls) {
+    const file = iconFilename(url)
+    if (fileOwner.has(file) && fileOwner.get(file) !== url) {
+      fail(`[${slug}] icon filename collision on ${file} - aborting`)
+    }
+    fileOwner.set(file, url)
+  }
+
+  const localByIcon = new Map()
+  let iconDone = 0
+  let iconsDownloaded = 0
+  let iconsCopied = 0
+  const iconQueue = [...iconUrls]
+  async function iconWorker() {
+    for (;;) {
+      const url = iconQueue.shift()
+      if (!url) return
+      // Snapshot filenames derive from the URL and committed files were
+      // webp-validated on write - reuse an existing file instead of
+      // re-downloading it (same-version refreshes cost zero image requests).
+      const file = iconFilename(url)
+      const localPath = resolve(iconDir, file)
+      if (!existsSync(localPath) && iconSources.has(file)) {
+        copyFileSync(iconSources.get(file), localPath)
+        iconsCopied++
+      }
+      if (!existsSync(localPath)) {
+        // OSS image processing params: 64px webp (originals can be hundreds of KB).
+        // searchParams.set() keeps the URL valid even if it already carries a query.
+        const u = new URL(url)
+        u.searchParams.set('x-oss-process', 'image/resize,w_64/quality,Q_90/format,webp')
+        const buf = await getBuffer(u)
+        if (!isWebp(buf)) fail(`[${slug}] icon response is not webp: ${url}`)
+        writeFileSync(localPath, buf)
+        iconsDownloaded++
+      }
+      iconSources.set(file, localPath)
+      localByIcon.set(url, `icons/${file}`)
+      iconDone++
+      markProgress()
+      if (iconsDownloaded > 0 && iconDone % 100 === 0) {
+        console.log(`[${slug}] icons: ${iconDone}/${iconUrls.length}`)
+      }
+    }
+  }
+  try {
+    await Promise.all(Array.from({ length: 6 }, iconWorker))
+  } catch (e) {
+    // No remote-URL fallback here on purpose: the host has no CORS, so a remote
+    // reference would be broken in the browser anyway. Fail and retry next run.
+    fail(`[${slug}] icon download failed after retries: ${e.message} - aborting`)
+  }
+  console.log(
+    `[${slug}] icons: ${localByIcon.size}/${iconUrls.length} present (${iconsDownloaded} downloaded, ${iconsCopied} copied)`,
+  )
+  return { localByIcon, iconsDownloaded, iconsCopied }
+}
+
+// A map published upstream but missing from MAPS would silently stay
+// unsnapshotted, so fail loudly instead. node_type 2 marks a real map.
+const published = (await getJson('v1/map/list', MAPS[0].id))?.all_map_list
+if (!Array.isArray(published)) fail('[maps] v1/map/list returned no all_map_list - API shape changed?')
+for (const m of published) {
+  if (m.node_type === 2 && !MAPS.some((known) => known.id === m.id)) {
+    fail(`[maps] upstream published map ${m.id} (${m.name}) but MAPS does not list it - add it`)
   }
 }
 
@@ -497,10 +657,70 @@ writeIfChanged(
   `${JSON.stringify(results.map(({ id, slug, name, icon }) => ({ id, slug, name, icon })), null, 2)}\n`,
 )
 
+// --- Tables that span every map ------------------------------------------------
+// Their icons sit next to them in data/icons/.
+const TABLE_ICON_DIR = resolve(DATA_DIR, 'icons')
+
+// Regions: what points' areaId refers to. One list serves every map; each
+// entry carries the region's extent on its own map.
+const areas = (await getJson('v1/map/get_area_pageLabel', main.id))?.list
+if (!Array.isArray(areas)) fail('[areas] get_area_pageLabel returned no list - API shape changed?')
+const { localByIcon: areaIconBy } = await snapshotIcons(
+  'areas',
+  TABLE_ICON_DIR,
+  areas.flatMap((a) => [a.pc_icon_url, a.pc_icon_url2, a.pc_icon_url3]),
+)
+writeIfChanged(
+  resolve(DATA_DIR, 'areas.json'),
+  `[\n${areas
+    .map((a) =>
+      JSON.stringify({
+        id: a.id,
+        name: a.name,
+        mapId: a.map_id,
+        bounds: [a.l_x, a.l_y, a.r_x, a.r_y].map(round2),
+        icon: areaIconBy.get(a.pc_icon_url),
+        activeIcon: areaIconBy.get(a.pc_icon_url2),
+        inactiveIcon: areaIconBy.get(a.pc_icon_url3),
+      }),
+    )
+    .join(',\n')}\n]\n`,
+)
+
+// Characters and weapons with the labels of their ascension materials (the
+// official "cultivation materials" picker).
+const gameItems = await getJson('v1/map/game_item', main.id)
+const itemLists = ['avatar', 'weapon'].map((kind) => {
+  const list = gameItems?.[kind]?.list
+  if (!Array.isArray(list)) fail(`[items] game_item has no ${kind}.list - API shape changed?`)
+  return list
+})
+const { localByIcon: itemIconBy } = await snapshotIcons(
+  'items',
+  TABLE_ICON_DIR,
+  [...new Set(itemLists.flat().map((i) => i.icon))],
+)
+const itemLine = (i) =>
+  JSON.stringify({
+    id: i.item_id,
+    name: i.name,
+    attr: i.attr,
+    rarity: i.level,
+    labels: i.labels,
+    icon: itemIconBy.get(i.icon),
+  })
+const section = (list) => `[\n${list.map((i) => `    ${itemLine(i)}`).join(',\n')}\n  ]`
+writeIfChanged(
+  resolve(DATA_DIR, 'items.json'),
+  `{\n  "avatars": ${section(itemLists[0])},\n  "weapons": ${section(itemLists[1])}\n}\n`,
+)
+
 // Run summary for the release workflow (scripts/cut-release.sh): tag decision
 // inputs and changelog numbers. Written at the repo root on success only;
 // deliberately outside data/ so it is never committed. The top-level numbers
-// describe the main map; `maps` has one entry per map.
+// describe the main map; `maps` has one entry per map. detailsHealthy is what
+// update.yml turns into a red run: sporadic detail failures are fine, a mass
+// failure means the endpoint broke.
 const summary = {
   timestamp: new Date().toISOString(),
   gameVersion,
@@ -515,6 +735,7 @@ const summary = {
   tilesKept: main.tilesKept,
   tilesFailed: main.tilesFailed,
   icons: main.icons,
+  detailsHealthy: results.every((r) => r.detailsFailed * 10 <= r.detailsFetched + r.detailsFailed),
   maps: results,
 }
 

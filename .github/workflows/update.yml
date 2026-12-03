@@ -9,6 +9,9 @@ name: update-snapshot
 #   release
 # - Cuts a GitHub release per game version plus patch releases for data-only
 #   updates, with full and diff snapshot bundles attached
+# - Fetches point details (one slow request each) a bounded slice per run;
+#   when more than 10% of those requests fail the run ends red, after the
+#   snapshot has been committed and released
 # - On real changes, notifies the consumer repo via repository_dispatch
 #   (which bumps its submodule pointer and redeploys), and again on a re-run
 #
@@ -28,6 +31,14 @@ on:
         default: ''
       tile_concurrency:
         description: 'Parallel tile downloads (default 12) - lower it if the CDN starts rejecting requests'
+        required: false
+        default: ''
+      detail_concurrency:
+        description: 'Parallel point detail requests (default 12)'
+        required: false
+        default: ''
+      point_detail_budget:
+        description: 'New points to fetch details for per map (default 15000) - raise it to bootstrap faster'
         required: false
         default: ''
 
@@ -63,6 +74,8 @@ jobs:
         env:
           GAME_VERSION: ${{ inputs.game_version }}
           TILE_CONCURRENCY: ${{ inputs.tile_concurrency }}
+          DETAIL_CONCURRENCY: ${{ inputs.detail_concurrency }}
+          POINT_DETAIL_BUDGET: ${{ inputs.point_detail_budget }}
 
       - name: Commit snapshot
         id: commit
@@ -115,3 +128,10 @@ jobs:
             exit 1
           fi
           echo "notified ${{ vars.CONSUMER_REPO }}"
+
+      # Details are fetched best-effort so a few failed requests never block
+      # the snapshot; a mass failure must still be noticed.
+      - name: Flag point detail failures
+        run: |
+          jq -e '.detailsHealthy' snapshot-summary.json > /dev/null ||
+            { echo "::error::more than 10% of the point detail requests failed - see the fetch log"; exit 1; }
